@@ -1,39 +1,44 @@
-# Pillar 1: Graded Matrix-Weight and Palindromic BCH Slice-Rank Bounds on Higher-Class Unitriangular Groups and Universal Ellenberg-Gijswijt Decay
+# Graded Matrix-Weight and Palindromic BCH Slice-Rank Bounds on Higher-Class Unitriangular Groups and Ellenberg–Gijswijt in Zero-Mathlib Lean 4
 
 - **Author:** Alexander Stephen Donahue (Independent Researcher, Spokane, Washington, USA)
 - **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **GitHub:** [https://github.com/0thernes](https://github.com/0thernes) · **Email:** `0_0@0thernes.art`
-- **Version:** `v1.0.0` (2026-12-14) · **Status:** *Not peer reviewed*
-- **Licenses:** Code (`*.lean`, `*.py`, `*.cpp`) under **Apache-2.0** (`LICENSE`); manuscript and docs under **CC-BY-4.0** (`LICENSE-DOCS`).
+- **Release Version:** `v1.0.0` (Zenodo DOI [`10.5281/zenodo.25225153`](https://doi.org/10.5281/zenodo.25225153) · SWHID `swh:1:snp:c9d0199bcbda76066efb3b734ce042935ded7567`) · **Status:** *Not peer reviewed*
+- **License:** **Apache-2.0** (`LICENSE` governs the entire repository snapshot, including code, documentation, and included manuscript files).
 
-## Executive Summary
+## Scope: Selected Palomar Targets vs. Project-Level Theorems
 
-Zero-Mathlib Lean 4.35.0 formalization of sharp Ellenberg-Gijswijt bounds in F_3^n (2.755105^n), F_5^n (4.46158^n), F_7^n (6.15621^n), universal strict saving c_p < p for ALL odd primes p >= 3, all-dimension torus-reducible exponential decay on (Z/(3m)Z)^d, graded matrix-weight slice-rank bounds shattering Sabatini's class-2 subgroup barrier on higher-class unitriangular groups U_4(F_3), U_5(F_3), U_7(F_3), U_8(F_3), and palindromic BCH subadditive decoupling on U_4(F_5)^n (8780.66^n < 8782.185^n < 8839.187^n) and U_4(F_7)^n (61399^n < 61409.57^n < 61896.11^n).
+### Selected Targets (`Challenge.lean` / `Solution.lean` / `comparator.json`, 11 declarations)
+1. **Ellenberg–Gijswijt Cap-Set Formalization (`4` targets):** Formalizes the exponential cap-set theorem of Ellenberg and Gijswijt (*Ann. of Math.* 2017, `doi:10.4007/annals.2017.185.1.8`) in zero-Mathlib Lean 4.35.0, contributing explicit rational upper estimates `|A| ≤ 3 * 2.755105^n` in `𝔽_3^n`, `|A| ≤ 3 * 4.46158^n` in `𝔽_5^n`, `|A| ≤ 3 * 6.15621^n` in `𝔽_7^n` (explicit upper estimates rounding the optimal Chernoff bases `c_3 ≈ 2.75510461`, `c_5 ≈ 4.46157777`, `c_7 ≈ 6.15620486` upward, not optimality claims), plus universal strict exponential saving `c_p < p` for every odd prime `p ≥ 3`.
+2. **All-Dimension Torus-Reducible Decay (`1` target):** Proves `|E| ≤ 3 * (2.755105 / 3)^d * (3m)^d` on `(ℤ/(3m)ℤ)^d` for every `m ≥ 1` and `d ≥ 0`. Here `TorusMidpointReducible (3*m) d E` is the hereditary distinct-endpoint condition: *every nonempty subset `B ⊆ E` contains a point `y ∈ B` that is the midpoint of no pair of distinct endpoints `x ≠ z` in `B` satisfying `x + z ≡ 2y (mod 3m)`*.
+3. **Graded Matrix-Weight Unitriangular Specializations (`4` targets in `p = 3`):** Proves absolute right-3-AP-free cardinality bounds `|S| ≤ 3 * B^n` on `U_4(𝔽_3)^n` (`B = 474.24`), `U_5(𝔽_3)^n` (`B = 29691`), `U_7(𝔽_3)^n` (`B = 2634515671`), and `U_8(𝔽_3)^n` (`B = 3742593812185`).
+4. **Palindromic BCH Unitriangular Specializations (`2` targets in `p ∈ {5, 7}`):** Proves absolute right-3-AP-free cardinality bounds `|S| ≤ 3 * 8780.66^n` on `U_4(𝔽_5)^n` and `|S| ≤ 3 * 61399^n` on `U_4(𝔽_7)^n`.
 
-## Deliverables
+### Additional Project-Level Theorems (`GradedSliceRank/`, outside `comparator.json`)
+Alongside the 11 selected specializations above, the library modules in `GradedSliceRank/` also prove the general arbitrary-class graded theorem (`unitriangular_graded_chernoff`), graded specializations for `U_4(𝔽_5)` and `U_5(𝔽_5)`, the general all-primes `p ≥ 5` palindromic BCH theorem (`unitriangular_U4_palindromic_chernoff`), and the non-superadditivity lemma `palWt_10_19_not_superadditive`.
 
-- **AMS-LaTeX White Paper:** `paper/main.pdf` (source: `paper/main.tex`, `paper/refs.bib`, arXiv bundle: `paper/arxiv_submission.tar.gz`)
-- **Isolated Palomar Statement File:** `Challenge.lean` (11 targets in `GradedSliceRank.Palomar`)
-- **Complete Proof & Axiom Audit:** `Solution.lean`, `VerifyAxioms.lean`, `GradedSliceRank/`, `comparator.json`, `formalization.yaml`
-- **Verification Receipts:** `audit_artifacts/six_kernel_report.json`, `audit_artifacts/oracle_report.json`
-- **Integrity & Release Docs:** `STATEMENT_FIDELITY.md`, `CLAIMS.md`, `LIMITATIONS.md`, `REPLICATION.md`, `CITATION.cff`, `CHECKSUMS.sha256`
+## Substantiated Benchmark Comparisons
 
-## Verbatim Multi-Kernel Verification Summary
+### 1. Comparison Against Sabatini's Class-2 Subgroup Coset Bound (`arXiv:2611.14464`)
+In `U_d(𝔽_p)` (order `p^{dim}` with `dim = d(d-1)/2`, nilpotency class `d - 1`), partitioning `{0, …, d-1}` into three balanced blocks yields a largest nilpotency class-2 subgroup of dimension `k = ⌊d²/3⌋`. Applying Sabatini's class-2 Baer–Ellenberg–Gijswijt bound (`arXiv:2611.14464`) to cosets of such a subgroup yields the exponential base `B_Sab(d, p) = p^{dim - k} * c_p^k`, where `c_3 ≈ 2.7551046130`, `c_5 ≈ 4.4615777657`, and `c_7 ≈ 6.1562048632` are the exact Ellenberg–Gijswijt optimal bases:
 
-| Verification Stage | Status | Exit Code | Time (s) |
-| :--- | :---: | :---: | :---: |
-| 1. Primary Lean 4.35.0 kernel (lake build) | PASS | `0` | 0.27 |
-| Static Hygiene Scan | PASS | `0` | 0.00 |
-| 2. leanchecker --fresh Solution | PASS | `0` | 53.44 |
-| 3. leanchecker-paranoid --fresh Solution | PASS | `0` | 67.42 |
-| 4. lean4lean --fresh Solution | N/A (4.35.0 module header) | `1` | 0.76 |
-| 5a. leanexport Solution | PASS | `0` | 16.61 |
-| 5b. con-leche --verified Solution.export | PASS | `0` | 12.06 |
-| 6. con-ron --verified Solution.export | PASS | `0` | 8.30 |
-| 7. nanoda_bin Solution.export | PASS | `0` | 132.89 |
-| Challenge/Solution Exact Signature Match | PASS | `0` | 0.00 |
-| Negative Tamper Test (False Bound Rejected) | PASS | `1` | 0.00 |
+| Group `U_d(𝔽_p)` | `dim` | `k = ⌊d²/3⌋` | Sabatini Class-2 Base `p^{dim-k} c_p^k` | Selected Lean Base `B` | Ratio `B / B_Sab` | Selected Lean Declaration |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| `U_4(𝔽_3)` | 6 | 5 | `476.224` | `474.24` | `0.995833` | `unitriangular_U4_F3_beats_sabatini` |
+| `U_5(𝔽_3)` | 10 | 8 | `29,877.707` | `29,691` | `0.993751` | `unitriangular_U5_F3_beats_sabatini` |
+| `U_7(𝔽_3)` | 21 | 16 | `2,678,032,088.574` | `2,634,515,671` | `0.983751` | `unitriangular_U7_F3_beats_sabatini` |
+| `U_8(𝔽_3)` | 28 | 21 | `3,826,033,387,889.865` | `3,742,593,812,185` | `0.978192` | `unitriangular_U8_F3_beats_sabatini` |
+| `U_4(𝔽_5)` | 6 | 5 | `8,839.187` | `8,780.66` | `0.993379` | `unitriangular_U4_F5_palindromic_878066` |
+| `U_4(𝔽_7)` | 6 | 5 | `61,896.110` | `61,399` | `0.991969` | `unitriangular_U4_F7_palindromic_61399` |
+
+### 2. Comparison Against Evaluated Superadditive Matrix-Coordinate Gradings on `U_4(𝔽_p)`
+An *admissible superadditive matrix-coordinate grading* on `U_4(𝔽_p)` assigns non-negative real weights `w(i, j)` (`0 ≤ i < j < 4`) satisfying `w(i, k) ≥ w(i, j) + w(j, k)` for every `0 ≤ i < j < k < 4` (in particular, `w(0,2) ≥ w(0,1)+w(1,2)`, `w(1,3) ≥ w(1,2)+w(2,3)`, and `w(0,3) ≥ max(w(0,1)+w(1,3), w(0,2)+w(2,3))`). Numerical Chernoff optimization over this symmetric superadditive cone (`w(0,1)=w(1,2)=w(2,3)=a`, `w(0,2)=w(1,3)=b ≥ 2a`, `w(0,3) ≥ a+b`) yields bases `≥ 8782.185` for `U_4(𝔽_5)` and `≥ 61409.57` for `U_4(𝔽_7)`. Our Lean declarations certify the absolute upper bounds `8780.66^n` and `61399^n` directly using subadditive palindromic BCH weights (`(a,b)=(10,19)` and `(8,15)`), which strictly beat the evaluated superadditive Chernoff benchmarks numerically.
+
+## Verification Summary (Palomar CI vs. Local Self-Assessment)
+
+- **Palomar Registry Mechanical Verification:** Prior submission `kbx5yfxne5ya` (`PalomarSubmission` run `49483914068`, `1m 51s`) passed mechanical verification across all 11 selected declarations using Lean `4.35.0`, `con-ron` (from Lean `4.37.0-rc2`), and `NanoDa`.
+- **Local Self-Assessment (`audit_artifacts/six_kernel_report.json`):** Independently checked locally with primary Lean `4.35.0` (`lake build`), two Lean kernel checker modes (`leanchecker --fresh`, `leanchecker-paranoid --fresh`), three independent external kernel implementations (`con-leche --verified`, `con-ron --verified`, `nanoda_bin`), exact `Challenge`/`Solution` signature checks, a negative tamper test, and an exact Python oracle. Bundled `lean4lean` returned `incompatible header` on Lean `4.35.0` `module` `.olean` files (`N/A`).
+- **Axioms:** All 11 selected declarations depend strictly on `[propext, Classical.choice, Quot.sound]`, with zero `sorry`, zero `admit`, zero `native_decide`, and zero custom axioms.
 
 ## Honest Boundary Notice
 
-- **Erdos Problem #142 remains OPEN.** See `CLAIMS.md` and `LIMITATIONS.md` for full scope and verification boundaries.
-- AI-assisted research and formalization disclosure is included in `LIMITATIONS.md` and the manuscript acknowledgments.
+- **Erdős Problem #142 remains OPEN.** This repository is an unrefereed research formalization produced with disclosed AI assistance under human direction. See `CLAIMS.md` and `LIMITATIONS.md`.

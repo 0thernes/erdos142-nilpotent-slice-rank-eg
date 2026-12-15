@@ -8,16 +8,23 @@ Copyright (c) 2026 Alexander Stephen Donahue
 
 # Isolated Palomar Statement File (`Challenge.lean`)
 
-Zero-import, self-contained statement specification for Pillar 1:
-  1. Ellenberg–Gijswijt exponential cap-set theorems in `𝔽_3^n`, `𝔽_5^n`, `𝔽_7^n`, and universal
-     strict exponential saving `c_p < p` for ALL odd primes `p ≥ 3`.
-  2. Unconditional all-dimension exponential decay of midpoint-reducible grid density on `(ℤ/(3m)ℤ)^d`.
-  3. Graded Matrix-Weight Slice-Rank Theorem for arbitrary-class unitriangular groups `U_d(𝔽_p)^n`
-     strictly beating Sabatini's class-2 subgroup barrier for `U_4(𝔽_3)`, `U_4(𝔽_5)`, `U_5(𝔽_3)`,
-     `U_5(𝔽_5)`, `U_7(𝔽_3)`, `U_8(𝔽_3)`.
-  4. Palindromic BCH Subadditive Slice-Rank Theorems for `U_4(𝔽_5)^n` (`8780.66^n < 8782.185^n < 8839.187^n`)
-     and `U_4(𝔽_7)^n` (`61399^n < 61409.57^n < 61896.11^n`), strictly beating BOTH Sabatini's class-2
-     barrier AND all superadditive matrix-coordinate gradings.
+Zero-import, self-contained statement specification for the 11 Palomar-selected targets:
+  1. Four Ellenberg–Gijswijt cap-set upper estimates in `𝔽_p^n`: explicit rational upper estimates
+     `|A| ≤ 3 * 2.755105^n` (`p = 3`), `|A| ≤ 3 * 4.46158^n` (`p = 5`), `|A| ≤ 3 * 6.15621^n`
+     (`p = 7`), and the universal exponential saving `c_p < p` for all odd primes `p ≥ 3`.
+  2. All-dimension exponential decay of hereditarily midpoint-reducible sets on `(ℤ/(3m)ℤ)^d`
+     (where every nonempty subset `B ⊆ E` contains a point `y ∈ B` that is the midpoint of no pair
+     of distinct endpoints `x ≠ z` in `B`, `x + z ≡ 2y (mod 3m)`).
+  3. Four graded matrix-weight right-3-AP-free specializations in characteristic `p = 3`:
+     `U_4(𝔽_3)^n` (`474.24^n`), `U_5(𝔽_3)^n` (`29691^n`), `U_7(𝔽_3)^n` (`2634515671^n`), and
+     `U_8(𝔽_3)^n` (`3742593812185^n`).
+  4. Two palindromic BCH right-3-AP-free specializations: `U_4(𝔽_5)^n` (`8780.66^n`) and
+     `U_4(𝔽_7)^n` (`61399^n`).
+
+Note: The general arbitrary-class graded theorem (`GradedSliceRank.unitriangular_graded_chernoff`),
+additional `p = 5` graded specializations (`U_4(𝔽_5)`, `U_5(𝔽_5)`), and the general all-primes
+`p ≥ 5` palindromic BCH theorem (`GradedSliceRank.unitriangular_U4_palindromic_chernoff`) are
+project-level theorems proved in `GradedSliceRank/` alongside these 11 selected targets.
 
 NOTE: Intentional `by sorry` proof placeholders appear ONLY in the theorem statements of this
 isolated challenge specification file (`Challenge.lean`). Zero `sorry` appears in any definition,
@@ -86,17 +93,17 @@ def IsRight3APFreeUT (p d n : Nat) (hp : 0 < p) (S : List (Fin n → Fin (dimU d
 def genFactor (p u v w : Nat) : Nat :=
   (List.range p).foldl (fun acc r => acc + u ^ (r * w) * v ^ ((p - 1 - r) * w)) 0
 
-/-- Headline 1: Sharp Ellenberg–Gijswijt Theorem in `𝔽_3^n` (`|A| ≤ 3 * 2.755105^n`). -/
+/-- Headline 1: Explicit Ellenberg–Gijswijt upper estimate Theorem in `𝔽_3^n` (`|A| ≤ 3 * 2.755105^n`). -/
 theorem ellenberg_gijswijt_F3_sharp (n : Nat) (A : List (Fin n → Fin 3))
     (hnd : A.Nodup) (hfree : Is3APFreeFp 3 n A) :
     A.length ^ 3 * 1000000 ^ (3 * n) ≤ 27 * 2755105 ^ (3 * n) := by sorry
 
-/-- Headline 2: Sharp Ellenberg–Gijswijt Theorem in `𝔽_5^n` (`|A| ≤ 3 * 4.46158^n`). -/
+/-- Headline 2: Explicit Ellenberg–Gijswijt upper estimate Theorem in `𝔽_5^n` (`|A| ≤ 3 * 4.46158^n`). -/
 theorem ellenberg_gijswijt_F5_sharp (n : Nat) (A : List (Fin n → Fin 5))
     (hnd : A.Nodup) (hfree : Is3APFreeFp 5 n A) :
     A.length ^ 3 * 100000 ^ (3 * n) ≤ 27 * 446158 ^ (3 * n) := by sorry
 
-/-- Headline 3: Sharp Ellenberg–Gijswijt Theorem in `𝔽_7^n` (`|A| ≤ 3 * 6.15621^n`). -/
+/-- Headline 3: Explicit Ellenberg–Gijswijt upper estimate Theorem in `𝔽_7^n` (`|A| ≤ 3 * 6.15621^n`). -/
 theorem ellenberg_gijswijt_F7_sharp (n : Nat) (A : List (Fin n → Fin 7))
     (hnd : A.Nodup) (hfree : Is3APFreeFp 7 n A) :
     A.length ^ 3 * 100000 ^ (3 * n) ≤ 27 * 615621 ^ (3 * n) := by sorry
@@ -132,12 +139,12 @@ theorem unitriangular_U8_F3_beats_sabatini (n : Nat) (S : List (Fin n → Fin (d
     (hnd : S.Nodup) (hfree : IsRight3APFreeUT 3 8 n (by decide) S) :
     S.length ^ 3 ≤ 27 * 3742593812185 ^ (3 * n) := by sorry
 
-/-- Headline 10: Palindromic BCH Subadditive Bound on `U_4(𝔽_5)^n` (`8780.66^n < 8782.185^n < 8839.187^n`). -/
+/-- Headline 10: Palindromic BCH Subadditive Bound on `U_4(𝔽_5)^n` (`8780.66^n`). -/
 theorem unitriangular_U4_F5_palindromic_878066 (n : Nat) (S : List (Fin n → Fin (dimU 4) → Fin 5))
     (hnd : S.Nodup) (hfree : IsRight3APFreeUT 5 4 n (by decide) S) :
     S.length ^ 3 * 100 ^ (3 * n) ≤ 27 * 878066 ^ (3 * n) := by sorry
 
-/-- Headline 11: Palindromic BCH Subadditive Bound on `U_4(𝔽_7)^n` (`61399^n < 61409.57^n < 61896.11^n`). -/
+/-- Headline 11: Palindromic BCH Subadditive Bound on `U_4(𝔽_7)^n` (`61399^n`). -/
 theorem unitriangular_U4_F7_palindromic_61399 (n : Nat) (S : List (Fin n → Fin (dimU 4) → Fin 7))
     (hnd : S.Nodup) (hfree : IsRight3APFreeUT 7 4 n (by decide) S) :
     S.length ^ 3 ≤ 27 * 61399 ^ (3 * n) := by sorry
