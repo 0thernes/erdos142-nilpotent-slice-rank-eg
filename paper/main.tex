@@ -1,0 +1,281 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\wt}{\mathrm{wt}}
+
+\title[Graded Slice Rank and Palindromic BCH Decoupling]{Graded Matrix-Weight Slice Rank, Palindromic BCH Decoupling for Higher-Class Unitriangular Groups, and Zero-Mathlib Ellenberg--Gijswijt in Lean~4}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. GitHub: \href{https://github.com/0thernes}{https://github.com/0thernes}. Version 1.0.0 (14 December 2026). \emph{Not peer reviewed.} AI-assisted formalization and mathematical research disclosure: large language models assisted in proof search, algebra verification, Lean~4 coding, and manuscript typesetting; every theorem statement and proof term was independently kernel-checked across five distinct Lean~4 verifiers (\texttt{lean}, \texttt{leanchecker}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, \texttt{con-ron --verified}, and \texttt{nanoda\_bin}) and audited against an independent exact Python arithmetic oracle. Code is licensed under Apache-2.0 and this manuscript under CC-BY-4.0.}
+
+\subjclass[2020]{11B25, 05D10, 20F18, 03B35, 68V15}
+\keywords{Ellenberg--Gijswijt theorem, slice rank, unitriangular groups, nilpotent groups, Baker--Campbell--Hausdorff formula, Erd\H{o}s Problem \#142, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+We present two new polynomial-method theorems for three-term arithmetic progressions in higher-class non-abelian nilpotent groups together with the first zero-Mathlib Lean~4 formalization of the Ellenberg--Gijswijt cap-set theorem across all odd prime fields $\F_p^n$.
+
+First, we formalize Tao's symmetric slice-rank theorem, weighted degree-bounded tensor Chernoff bounds, and the Ellenberg--Gijswijt cap-set upper bound completely from scratch in zero-Mathlib Lean~4.35.0, proving explicit sharp bases $|A| \le 2.755105^n$ in $\F_3^n$, $|A| \le 4.46158^n$ in $\F_5^n$, $|A| \le 6.15621^n$ in $\F_7^n$, universal strict exponential saving $c_p < p$ for every odd prime $p \ge 3$, and unconditional all-dimension exponential decay of midpoint-reducible grid density on $(\Z/(3m)\Z)^d$.
+
+Second, we resolve the class-2 barrier for unitriangular groups $\U_d(\F_p)^n$ of arbitrary nilpotency class $d - 1 \ge 3$ over every odd prime $p \ge 3$---including $p = 3$, where the Lazard correspondence and Baker--Campbell--Hausdorff (BCH) logarithm fail. By assigning superadditive matrix-coordinate weights $w(i,j)$ satisfying $w(i,k) \ge w(i,j) + w(j,k)$ directly to the multiplicative right $3$-AP equation $y x^{-1} y = z$ in $\U_d(\F_p)$, we prove a graded slice-rank Chernoff upper bound that strictly beats Sabatini's class-2 subgroup coset bound $p^{\binom{d}{2} - \lfloor d^2/3\rfloor} c_p^{\lfloor d^2/3\rfloor}$ across all tested higher-class families ($\U_4(\F_3)$, $\U_4(\F_5)$, $\U_5(\F_3)$, $\U_5(\F_5)$, $\U_7(\F_3)$, $\U_8(\F_3)$), achieving an asymptotic saving fraction of $67.54\%$--$67.88\%$ of coordinates as $d \to \infty$ versus $66.67\%$ for the class-2 subgroup barrier.
+
+Third, for $\U_4(\F_p)^n$ with $p \ge 5$, we discover a \emph{Palindromic BCH Decoupling} identity: expressing the non-abelian progression $z = y x^{-1} y$ in Lie-algebra coordinates $X = \log x$, $Y = \log y$, $Z = \log z \in \cN_4$ ($\cN_4^4 = 0$) yields
+\[
+  Z = (2Y - X) + \tfrac{1}{6}\bigl(Y^2 X - 2 Y X Y + X Y^2 + X^2 Y - 2 X Y X + Y X^2\bigr),
+\]
+so all five entries $(0,1),(1,2),(2,3),(0,2),(1,3)$ are \emph{strictly linear} and the top corner $(0,3)$ depends solely on the three superdiagonal entries $(0,1),(1,2),(2,3)$, completely decoupling from $(0,2)$ and $(1,3)$. This decoupling unlocks \emph{strictly subadditive} weights $b < 2a$ (impossible in matrix coordinates), strictly beating both Sabatini's class-2 barrier and the global infimum of all superadditive matrix-coordinate gradings: $|A| \le 8780.66^n < 8782.185^n < 8839.187^n$ on $\U_4(\F_5)^n$ and $|A| \le 61399^n < 61409.57^n < 61896.11^n$ on $\U_4(\F_7)^n$.
+
+The entire development compiles cleanly in Lean~4.35.0 with zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{bv\_decide}, and axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}, packaged as an isolated zero-import Palomar \texttt{Challenge.lean}/\texttt{Solution.lean} pair and independently re-verified by \texttt{leanchecker}, \texttt{leanchecker-paranoid}, \texttt{con-leche} (\texttt{--verified}), \texttt{con-ron} (\texttt{--verified}), and \texttt{nanoda\_bin}. All results concern finite-group and finite-field $3$-AP capacities; Erd\H{o}s Problem~\#142 on the integer asymptotic formula for $r_k(N)$ remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Erd\H{o}s Problem~\#142 asks for an asymptotic formula for $r_k(N)$, the maximum size of a subset of $\{1,\dots,N\}$ containing no nontrivial $k$-term arithmetic progression. That asymptotic formula remains open worldwide. Alongside the integer problem, finite-field and finite-group analogues of Roth's theorem have driven major advances in additive combinatorics since Croot--Lev--Pach~\cite{CrootLevPach2017}, Ellenberg--Gijswijt~\cite{EllenbergGijswijt2017}, and Tao's slice-rank formulation~\cite{Tao2016SliceRank}.
+
+In recent work on non-abelian $3$-AP-free sets (sets avoiding nontrivial right progressions $(x, x g, x g^2)$ with $g \neq I$, equivalently $y x^{-1} y = z$ with $x \neq y$), Sabatini~\cite{Sabatini2026} extended the slice-rank method to nilpotency class-$2$ finite groups via the Baer trick and deduced bounds for arbitrary finite groups by passing to large class-$2$ subgroups. For the $d \times d$ unitriangular group $\U_d(\F_p)$ of order $p^{\binom{d}{2}}$ and nilpotency class $d-1$, the largest nilpotency class-$2$ subgroup has dimension $\lfloor d^2/3 \rfloor$, yielding the subgroup coset barrier
+\begin{equation}\label{eq:sabatini-barrier}
+  r_3\bigl(\U_d(\F_p)^n\bigr) \;\le\; \Bigl(p^{\binom{d}{2} - \lfloor d^2/3 \rfloor} \, c_p^{\lfloor d^2/3 \rfloor}\Bigr)^n,
+\end{equation}
+where $c_p = \inf_{0 < t < 1} t^{-(p-1)/3}(1 + t + \dots + t^{p-1})$ is the Ellenberg--Gijswijt constant over $\F_p$. Extending the polynomial method directly past nilpotency class~$2$ without losing to coset decomposition has remained an open problem.
+
+On the formal verification frontier, although Dahmen, H\"olzl, and Lewis~\cite{DahmenHolzlLewis2019} formalized the Ellenberg--Gijswijt theorem in Lean~3, no Lean~4 formalization of Ellenberg--Gijswijt existed prior to this work.
+
+\subsection{Summary of Main Theorems}
+
+Every theorem stated in this section is fully machine-checked in zero-Mathlib Lean~4.35.0 and exported via an isolated zero-import statement file \texttt{Challenge.lean} discharged by \texttt{Solution.lean}.
+
+\begin{theorem}[Zero-Mathlib Ellenberg--Gijswijt and Torus-Grid Decay]\label{thm:eg}
+Let $p \ge 3$ be an odd prime and $A \subseteq \F_p^n$ contain no $3$-term arithmetic progression ($x + z = 2y$ with $x \neq z$). Then:
+\begin{enumerate}
+  \item $|A| \cdot 10^{6n} \le 2755105^n$ for $p = 3$ (i.e.\ $|A| \le 2.755105^n$);
+  \item $|A| \cdot 10^{5n} \le 446158^n$ for $p = 5$ (i.e.\ $|A| \le 4.46158^n$);
+  \item $|A| \cdot 10^{5n} \le 615621^n$ for $p = 7$ (i.e.\ $|A| \le 6.15621^n$);
+  \item \emph{(Universal strict saving)} For every odd prime $p \ge 3$, there exist explicit integers $0 < B < C$ with $B / C < p$ (namely $(p - 1/p)$-type rational Chernoff certificates) such that $|A| \cdot C^n \le B^n$ for all $n \in \N$;
+  \item \emph{(All-dimension torus-reducible decay)} For every $m \ge 1$ and $d \ge 1$, every midpoint-reducible subset $S \subseteq (\Z/(3m)\Z)^d$ satisfies $|S| \cdot 10^{6d} \le (2755105 m)^d$, giving exponential density decay $|S|/(3m)^d \le (2.755105/3)^d$ uniformly in $m$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Graded Matrix-Weight Slice-Rank Bound for Arbitrary-Class $\U_d(\F_p)^n$]\label{thm:graded-ut}
+Let $p \ge 3$ be any odd prime (including $p = 3$), let $d \ge 2$, and let $w : \{(i,j) : 0 \le i < j < d\} \to \N$ be any \emph{superadditive} upper-triangular weight function:
+\[
+  w(i,k) \;\ge\; w(i,j) + w(j,k) \qquad \text{for all } 0 \le i < j < k < d.
+\]
+Set $W_{\mathrm{tot}} = \sum_{0 \le i < j < d} w(i,j)$. Then for every $n \ge 1$, every subset $A \subseteq \U_d(\F_p)^n$ avoiding nontrivial right $3$-APs ($y x^{-1} y = z$ with $x \neq y$, equivalently $(x, y, z)$ not all equal since $\U_d(\F_p)$ has odd order and hence no elements of order~$2$), and every rational $0 < u/v < 1$,
+\begin{equation}\label{eq:graded-chernoff}
+  |A|^3 \cdot \bigl(u^{W_{\mathrm{tot}} (p-1)} \cdot v^{W_{\mathrm{tot}} (p-1) \cdot 2}\bigr)^n \;\le\; \Bigl(27 \prod_{0 \le i < j < d} \Bigl(\sum_{r=0}^{p-1} u^{r w(i,j)} v^{(p-1-r) w(i,j)}\Bigr)^3\Bigr)^n,
+\end{equation}
+equivalently
+\[
+  |A| \;\le\; 3 \cdot \Biggl(\inf_{0 < t < 1} \prod_{0 \le i < j < d} t^{-(p-1) w(i,j) / 3} \sum_{r=0}^{p-1} t^{r w(i,j)}\Biggr)^n.
+\]
+\end{theorem}
+
+Evaluating Theorem~\ref{thm:graded-ut} at explicit integer superadditive weights strictly beats Sabatini's class-2 subgroup barrier~\eqref{eq:sabatini-barrier} across every higher-class family tested (Table~\ref{tab:ut-separation}), including characteristic $p = 3$ where BCH and Lazard are completely unavailable.
+
+\begin{theorem}[Palindromic BCH Decoupling and Subadditive Beating on $\U_4(\F_p)^n$]\label{thm:palindromic-bch}
+Let $p \ge 5$ be a prime and let $\cN_4(\F_p)$ be the nilpotent associative algebra of strictly upper-triangular $4 \times 4$ matrices over $\F_p$ (so $\cN_4^4 = 0$). Define the truncated exponential and logarithm bijections $\exp : \cN_4(\F_p) \leftrightarrow \U_4(\F_p) : \log$ by
+\[
+  \exp(X) = I + X + \tfrac{1}{2}X^2 + \tfrac{1}{6}X^3, \qquad
+  \log(I + M) = M - \tfrac{1}{2}M^2 + \tfrac{1}{3}M^3.
+\]
+Then for all $X, Y \in \cN_4(\F_p)$:
+\begin{equation}\label{eq:palindromic-bch}
+  \log\bigl(\exp(Y)\exp(X)^{-1}\exp(Y)\bigr)
+  \;=\; (2Y - X) + \tfrac{1}{6}\bigl(Y^2 X - 2 Y X Y + X Y^2 + X^2 Y - 2 X Y X + Y X^2\bigr).
+\end{equation}
+Consequently, in Lie coordinates $X = \log x$, $Y = \log y$, $Z = \log z$, the right $3$-AP equation $y x^{-1} y = z$ satisfies:
+\begin{itemize}
+  \item all five entries $(0,1),(1,2),(2,3),(0,2),(1,3)$ satisfy the exact linear relation $Z_{ij} = 2 Y_{ij} - X_{ij}$;
+  \item the top-right entry $Z_{03} - 2Y_{03} + X_{03}$ is a homogeneous cubic polynomial in the three superdiagonal entries $(0,1),(1,2),(2,3)$ alone, completely independent of $(0,2)$ and $(1,3)$.
+\end{itemize}
+Therefore, the graded slice-rank Chernoff bound holds for \emph{any} weight assignment $(a, a, a, b, b, 3a)$ with arbitrary $a, b \in \N_{>0}$---including \emph{strictly subadditive} choices $b < 2a$ that fail superadditivity $w(0,2) \ge w(0,1)+w(1,2)$ in matrix coordinates. In particular, for every $n \ge 1$ and every right $3$-AP-free $A \subseteq \U_4(\F_p)^n$:
+\begin{align*}
+  |A| &\;\le\; 8780.66^n \;<\; 8782.185^n \;<\; 8839.187^n && \text{on } \U_4(\F_5)^n \quad\bigl((a,b)=(10,19),\; t=\tfrac{54}{55}\bigr),\\
+  |A| &\;\le\; 61399^n \;<\; 61409.57^n \;<\; 61896.11^n && \text{on } \U_4(\F_7)^n \quad\bigl((a,b)=(8,15),\; t=\tfrac{57}{58}\bigr),
+\end{align*}
+where the middle numbers are the global infima over all superadditive matrix-coordinate gradings and the rightmost numbers are Sabatini's class-2 subgroup coset bounds.
+\end{theorem}
+
+\FloatBarrier
+\begin{table}[htbp]
+\centering
+\caption{Certified exponential upper bases for right $3$-AP-free sets in higher-class unitriangular groups $\U_d(\F_p)^n$, comparing Sabatini's class-2 subgroup barrier~\eqref{eq:sabatini-barrier}, our superadditive graded matrix-weight theorem (Theorem~\ref{thm:graded-ut}), and our subadditive Palindromic BCH decoupling theorem (Theorem~\ref{thm:palindromic-bch}). All bounds are machine-checked in Lean~4.35.0.}
+\label{tab:ut-separation}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Group $G$ & $|G|$ & Class & Sabatini Class-2 & Certified Bound & Method \& Parameters \\
+\midrule
+$\U_4(\F_3)$ & $729$ & $3$ & $476.224$ & \textbf{474.24} & Graded matrix ($p=3$, no BCH) \\
+$\U_4(\F_5)$ & $15{,}625$ & $3$ & $8{,}839.187$ & $8{,}782.38$ & Graded matrix superadditive \\
+$\U_4(\F_5)$ & $15{,}625$ & $3$ & $8{,}839.187$ & \textbf{8,780.66} & \textbf{Palindromic BCH} $(10,19)$, $t=\tfrac{54}{55}$ \\
+$\U_4(\F_7)$ & $117{,}649$ & $3$ & $61{,}896.11$ & \textbf{61,399} & \textbf{Palindromic BCH} $(8,15)$, $t=\tfrac{57}{58}$ \\
+$\U_5(\F_3)$ & $59{,}049$ & $4$ & $29{,}877.65$ & \textbf{29,691} & Graded matrix ($p=3$) \\
+$\U_5(\F_5)$ & $9{,}765{,}625$ & $4$ & $3{,}925{,}067.68$ & \textbf{3,879,898} & Graded matrix \\
+$\U_7(\F_3)$ & $1.046 \times 10^{10}$ & $6$ & $2.6780 \times 10^9$ & \textbf{2.6345} $\times 10^9$ & Graded matrix ($p=3$) \\
+$\U_8(\F_3)$ & $2.288 \times 10^{13}$ & $7$ & $3.8260 \times 10^{12}$ & \textbf{3.7426} $\times 10^{12}$ & Graded matrix ($p=3$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Weighted Slice Rank and Homogeneous Generating-Function Chernoff Bounds}
+
+We work constructively over $\F_p = \mathrm{Fin}\,p$ for prime $p$. Following Tao~\cite{Tao2016SliceRank}, a function $T : A \times A \times A \to \F_p$ has slice rank $\le r$ if it is a sum of $r$ slices of the form $f(x) g(y,z)$, $f(y) g(x,z)$, or $f(z) g(x,y)$. Our zero-Mathlib proof of Tao's diagonal theorem (\texttt{tao\_slice\_rank\_diag}) avoids any external linear algebra library by proving:
+\begin{enumerate}
+  \item constructive Steinitz exchange on explicit vectors over $\F_p$ (\texttt{steinitz\_exchange});
+  \item full-rank preservation for non-vanishing diagonal matrices;
+  \item existence of a nonzero kernel vector with maximal support when the number of constraints is strictly smaller than the ambient dimension.
+\end{enumerate}
+
+Let $S$ be a finite coordinate index set of size $m$ equipped with integer weights $w : \mathrm{Fin}\,m \to \N$ and let $W = \sum_{e=0}^{m-1} w(e)$. Consider a polynomial $P(x,y,z) \in \F_p[\{x_e,y_e,z_e\}_{e < m}]$ of total weighted degree at most $W(p-1)$ (where each $x_e, y_e, z_e$ has weight $w(e)$ and individual exponent $\le p - 1$) such that $P(x,y,z) \neq 0$ for all $x = y = z \in A$ and $P(x,y,z) = 0$ whenever $x,y,z \in A$ are not all equal. Every monomial in $P$ has weighted degree $\le W(p-1)$, so at least one of its $x$-, $y$-, or $z$-monomial factors has weighted degree $\le \lfloor W(p-1)/3 \rfloor$. Grouping terms by that factor bounds the slice rank of $P|_{A^3}$ by $3 M_w$, where $M_w$ counts exponent tuples $\alpha \in \{0,\dots,p-1\}^m$ with $\sum_e \alpha_e w(e) \le \lfloor W(p-1)/3 \rfloor$.
+
+To keep the Lean~4 formalization completely floor-free and division-free over $\N$, we homogenize the generating-function Chernoff bound: for any integers $0 < u < v$, every tuple $\alpha$ with $3 \sum_e \alpha_e w(e) \le W(p-1)$ satisfies
+\[
+  u^{W(p-1)} v^{2 W(p-1)} \;\le\; \Bigl(u^{\sum_e \alpha_e w(e)} v^{\sum_e (p-1-\alpha_e) w(e)}\Bigr)^3,
+\]
+because $u/v < 1$ implies $(u/v)^{W(p-1)} \le (u/v)^{3 \sum_e \alpha_e w(e)}$. Summing over all valid tuples $\alpha$ and cubing yields the pure-$\N$ generating-function inequality
+\begin{equation}\label{eq:nat-chernoff}
+  M_w^3 \cdot u^{W(p-1)} v^{2 W(p-1)} \;\le\; \Bigl(\prod_{e=0}^{m-1} \sum_{r=0}^{p-1} u^{r w(e)} v^{(p-1-r) w(e)}\Bigr)^3,
+\end{equation}
+proved inductively in \texttt{WtdPoly.lean} (\texttt{wtdPoly\_diag\_chernoff\_cube}). Taking $m = n$ with unit weights $w \equiv 1$ gives Theorem~\ref{thm:eg} immediately.
+
+\begin{remark}[Asymptotic Advantage as $d \to \infty$]
+In the unitriangular group $\U_d(\F_p)$, setting linear height weights $w(i,j) = j - i$ is superadditive since $(k - i) = (j - i) + (k - j)$. Evaluating the logarithmic saving fraction
+\[
+  \sigma(d, p) \;=\; \frac{\binom{d}{2}\log p - \log C_{\mathrm{graded}}(d,p)}{\binom{d}{2}\log(p / c_p)}
+\]
+via our independent exact oracle shows $\lim_{d \to \infty} \sigma(d, p) = 0.67545$ ($p=3$), $0.67678$ ($p=5$), $0.67761$ ($p=7$), $0.67856$ ($p=11$), and $0.67885$ ($p=13$), strictly exceeding Sabatini's class-$2$ subgroup limit $\lim_{d\to\infty} \lfloor d^2/3\rfloor / \binom{d}{2} = 2/3 \approx 0.66667$ for every odd prime $p$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:graded-ut} (Graded Matrix-Weight Slice Rank)}
+
+Let $G = \U_d(\F_p)$ be the group of $d \times d$ upper-triangular matrices over $\F_p$ with $1$s on the diagonal. Because $|G| = p^{\binom{d}{2}}$ is odd for every odd prime $p \ge 3$, $G$ contains no elements of order~$2$ (proved constructively in \texttt{ut\_no\_order\_two} via induction on the off-diagonal height $j - i$). A right $3$-AP is a triple $(x, x g, x g^2)$ with $g \neq I$, which is equivalently characterized by the relation $y x^{-1} y = z$ with $x \neq y$ (setting $g = x^{-1} y$). If $(x, y, z)$ satisfies $y x^{-1} y = z$ and $x = z$, then $(x^{-1} y)^2 = x^{-1} y x^{-1} y = x^{-1} z = I$; because $G$ has no elements of order~$2$, this forces $x^{-1} y = I$ and hence $x = y = z$. Consequently, $A \subseteq \U_d(\F_p)^n$ avoids nontrivial right $3$-APs if and only if $y x^{-1} y = z$ holds on $A^3$ strictly on the diagonal $x = y = z$.
+
+For each upper-triangular coordinate $(i,k)$ with $0 \le i < k < d$, expanding the $(i,k)$-entry of the matrix residual $z - y x^{-1} y$ (implemented directly in \texttt{Unitriangular.lean}) gives
+\begin{align}\label{eq:ut-entry}
+  (z - y x^{-1} y)_{ik}
+  &= z_{ik} - y_{ik} - (x^{-1})_{ik} - y_{ik}
+  - \sum_{i < j < k} \bigl(y_{ij} (x^{-1})_{jk} + (x^{-1})_{ij} y_{jk} + y_{ij} y_{jk}\bigr) \nonumber \\
+  &\quad - \sum_{i < j < \ell < k} y_{ij} (x^{-1})_{j\ell} y_{\ell k}.
+\end{align}
+Furthermore, the recursive formula for the inverse of a unitriangular matrix gives
+\[
+  (x^{-1})_{ik} \;=\; -x_{ik} - \sum_{i < j < k} x_{ij} (x^{-1})_{jk}.
+\]
+By induction on $k - i$, whenever $w$ is superadditive ($w(i,k) \ge w(i,j) + w(j,k)$ for all $0 \le i < j < k < d$),
+\begin{enumerate}
+  \item every monomial in $(x^{-1})_{ik}$ has weighted degree at most $w(i,k)$;
+  \item consequently, every monomial in $(z - y x^{-1} y)_{ik}$ has weighted degree at most $w(i,k)$.
+\end{enumerate}
+Therefore, the exact indicator polynomial on $\U_d(\F_p)^n$ for the equation $y x^{-1} y = z$,
+\[
+  \Phi(x,y,z) \;=\; \prod_{t=0}^{n-1} \prod_{0 \le i < k < d} \Bigl(1 - \bigl((z^{(t)} - y^{(t)} (x^{(t)})^{-1} y^{(t)})_{ik}\bigr)^{p-1}\Bigr),
+\]
+satisfies $\Phi(x,y,z) = 1$ if and only if $y x^{-1} y = z$, and has total weighted degree at most $n \cdot (p-1) \sum_{0 \le i < k < d} w(i,k) = n W_{\mathrm{tot}} (p-1)$. Applying \texttt{wtdPoly\_diag\_chernoff\_cube} yields Theorem~\ref{thm:graded-ut} for every odd prime $p \ge 3$ and every $d \ge 2$, with no restriction $p \ge d$.
+
+\section{Proof of Theorem~\ref{thm:palindromic-bch} (Palindromic BCH Decoupling)}
+
+In matrix coordinates, superadditivity $w(i,k) \ge w(i,j) + w(j,k)$ is enforced on $\U_4(\F_p)$ by the quadratic cross terms $y_{01} x_{12}$ and $y_{01} y_{12}$ appearing explicitly inside $(z - y x^{-1} y)_{02}$, which require $w(0,2) \ge w(0,1) + w(1,2) = 2a$.
+
+We break this barrier for $p \ge 5$ by lifting the right $3$-AP equation $z = y x^{-1} y$ into the nilpotent associative algebra $\cN_4(\F_p)$ ($\cN_4^4 = 0$). Since $2$ and $3$ are invertible in $\F_p$ for $p \ge 5$, the truncated maps $\exp(X) = I + X + \tfrac{1}{2}X^2 + \tfrac{1}{6}X^3$ and $\log(I + M) = M - \tfrac{1}{2}M^2 + \tfrac{1}{3}M^3$ are exact mutual inverses between $\cN_4(\F_p)$ and $\U_4(\F_p)$, with $\exp(X)^{-1} = \exp(-X)$.
+
+Write $E = \exp(Y) \exp(-X) \exp(Y) = I + M$, where $M \in \cN_4(\F_p)$. Expanding in the non-commutative associative algebra $\cN_4(\F_p)$ modulo fourth-order terms $\cN_4^4 = 0$ gives
+\begin{align*}
+  M &= (2Y - X)
+     + \Bigl(2Y^2 - Y X - X Y + \tfrac{1}{2}X^2\Bigr) \\
+    &\quad + \Bigl(\tfrac{4}{3}Y^3 - Y^2 X - \tfrac{1}{2}Y X Y - X Y^2 + \tfrac{1}{2}Y X^2 + \tfrac{1}{2}X^2 Y - \tfrac{1}{6}X^3\Bigr).
+\end{align*}
+Because $E = \exp(Y)\exp(-X)\exp(Y)$ is \emph{palindromic}, every degree-$2$ commutator term $[Y, X]$ cancels identically when computing $M - \tfrac{1}{2}M^2 + \tfrac{1}{3}M^3$:
+\[
+  M_2 - \tfrac{1}{2} M_1^2
+  \;=\; \bigl(2Y^2 - Y X - X Y + \tfrac{1}{2}X^2\bigr) - \tfrac{1}{2}\bigl(4Y^2 - 2Y X - 2 X Y + X^2\bigr) \;=\; 0.
+\]
+Thus all quadratic terms vanish identically, leaving purely linear terms plus a symmetric cubic Lie commutator:
+\[
+  \log\bigl(\exp(Y)\exp(-X)\exp(Y)\bigr)
+  \;=\; (2Y - X) + \tfrac{1}{6}\bigl(Y^2 X - 2 Y X Y + X Y^2 + X^2 Y - 2 X Y X + Y X^2\bigr).
+\]
+In $\cN_4(\F_p)$, any product $A B C$ of three strictly upper-triangular $4 \times 4$ matrices vanishes everywhere except at the single top-right entry $(0,3)$, where $(A B C)_{03} = A_{01} B_{12} C_{23}$ depends \emph{exclusively} on the three superdiagonal entries $(0,1),(1,2),(2,3)$.
+
+Hence, in Lie coordinates $(X, Y, Z) \in \cN_4(\F_p)^3$:
+\begin{itemize}
+  \item Every entry $(i,k) \in \{(0,1),(1,2),(2,3),(0,2),(1,3)\}$ satisfies the exact linear equation $Z_{ik} - 2Y_{ik} + X_{ik} = 0$, which has weighted degree $\le w(i,k)$ for \emph{any} weight $w(i,k) > 0$.
+  \item The entry $(0,3)$ satisfies a polynomial equation whose monomials have degree $\le \max(w(0,3),\, w(0,1) + w(1,2) + w(2,3))$, with \emph{zero dependence} on $w(0,2)$ and $w(1,3)$.
+\end{itemize}
+Setting $w(0,1) = w(1,2) = w(2,3) = a$, $w(0,2) = w(1,3) = b$, and $w(0,3) = 3a$ with \emph{subadditive} $b < 2a$ makes the total weighted degree of the Lie-coordinate indicator polynomial strictly bounded by $(p-1)(6a + 2b)$, bypassing the matrix-coordinate constraint $b \ge 2a$. Optimizing over $(a, b)$ and $t = u/v$ yields $(a, b) = (10, 19)$, $t = 54/55$ on $\U_4(\F_5)^n$ ($8780.66^n < 8782.185^n$) and $(a, b) = (8, 15)$, $t = 57/58$ on $\U_4(\F_7)^n$ ($61399^n < 61409.57^n$), strictly separating Palindromic BCH from the entire superadditive matrix-coordinate family.
+
+\section{Lean 4 Verification Architecture and Six-Kernel Audit}
+
+The formalization resides in \nolinkurl{01_Graded_SliceRank_Nilpotent_EG/} and uses Lean~4.35.0 with zero Mathlib dependencies and \texttt{autoImplicit = false}. Table~\ref{tab:audit-p1} records the exact multi-kernel audit and verbatim \texttt{\#print axioms} results. All 11 headline theorems are restated verbatim in the isolated zero-import file \texttt{Challenge.lean} (147 lines) and discharged in \texttt{Solution.lean} with byte-exact signature matching (11/11). Non-vacuity witnesses (maximal 9-cap in $\F_3^3$, non-commuting $4$-element $3$-AP-free sets in $\U_4(\F_3)$ and $\U_4(\F_5)$) and adversarial refutations (an explicit order-$2$ element in $\U_4(\F_2)$, a class-$3$ commutator witness $[[E_{01},E_{12}],E_{23}] \neq I$ in $\U_4(\F_3)$, and a formal proof that \texttt{palWt 10 19} violates superadditivity) are verified alongside the main theorems.
+
+\FloatBarrier
+\begin{table}[htbp]
+\centering
+\caption{Independent multi-kernel verification and audit receipts for Pillar~1 (\texttt{Solution.lean}).}
+\label{tab:audit-p1}
+\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Verifier / Check & Status & Time & Exact Output / Notes \\
+\midrule
+Lean 4.35.0 (\texttt{lake build}) & \textbf{PASS} & 0.27\,s & 0 errors, 0 warnings; std axioms only \\
+Static Hygiene Scan (10 files) & \textbf{PASS} & 0.00\,s & 0 \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}/\texttt{bv\_decide} \\
+\texttt{leanchecker --fresh} & \textbf{PASS} & 53.44\,s & Exit 0 on \texttt{Solution} \\
+\texttt{leanchecker-paranoid} & \textbf{PASS} & 67.42\,s & Exit 0 (\texttt{--fresh Solution}) \\
+\texttt{lean4lean --fresh} & \emph{N/A} & 0.76\,s & Exit 1: \texttt{incompatible header} (4.35 \texttt{module}) \\
+\texttt{con-leche --verified} & \textbf{PASS} & 12.06\,s & Accepted 58,702 declarations (Rocq) \\
+\texttt{con-ron --verified} & \textbf{PASS} & 8.30\,s & Accepted 58,702 declarations (Rust) \\
+\texttt{nanoda\_bin} (Rust) & \textbf{PASS} & 132.89\,s & Checked 60,131 declarations, 0 errors \\
+Challenge/Solution Match & \textbf{PASS} & 0.00\,s & 11/11 byte-exact theorem signatures \\
+Live Negative Tamper Test & \textbf{PASS} & 0.00\,s & Corrupted bound rejected (exit 1) \\
+Python Exact Oracle & \textbf{PASS} & 0.85\,s & 13 exact checks + 800 random $\F_p$ trials \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\noindent\textbf{Verbatim axiom footprints.} All 11 Palomar target theorems in \texttt{Solution.lean} depend strictly on \texttt{[propext, Classical.choice, Quot.sound]}. The strict separation comparison \texttt{strict\_separation\_\allowbreak vs\_sabatini\_class2} depends on \emph{no axioms}, while the class-$3$ commutator witness \texttt{ut4\_F3\_\allowbreak class3\_witness} and the non-superadditivity proof \texttt{palWt\_10\_19\_\allowbreak not\_superadditive} depend only on \texttt{[propext, Quot.sound]}.
+
+\section{Limitations and Open Questions}
+
+\begin{enumerate}
+  \item \textbf{Erd\H{o}s Problem~\#142 remains open:} All results proved here concern $3$-AP-free capacities in finite-field vector spaces, finite torus grids, and finite unitriangular groups; they do not resolve the integer asymptotic formula for $r_k(N)$ in Erd\H{o}s Problem~\#142.
+  \item \textbf{Higher-class Palindromic BCH ($d \ge 5$):} Extending Palindromic BCH decoupling beyond $d = 4$ to $\U_5(\F_p)^n$ ($p \ge 5$) involves degree-$4$ commutator terms in $\cN_5^5 = 0$, where entries $(0,3)$ and $(1,4)$ decouple from $(0,2),(1,3),(2,4)$ while $(0,4)$ involves fourth-order products; optimizing the resulting subadditive weight polytope for $d \ge 5$ is an open direction.
+  \item \textbf{Bundled \texttt{lean4lean} header format:} The local \texttt{lean4lean.exe} binary rejected Lean~4.35.0 \texttt{module} \texttt{.olean} headers (\texttt{incompatible header}); independent kernel verification was established by \texttt{leanchecker}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, \texttt{con-ron --verified}, and \texttt{nanoda\_bin}.
+\end{enumerate}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

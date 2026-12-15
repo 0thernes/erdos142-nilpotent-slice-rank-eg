@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+version: v0.4
+project:
+  name: Graded Matrix-Weight Slice Rank and Palindromic BCH Decoupling for Higher-Class Unitriangular
+    Groups and Ellenberg-Gijswijt in Zero-Mathlib Lean 4
+  description: 'Zero-Mathlib Lean 4.35.0 formalization of: (1) the Ellenberg-Gijswijt exponential cap-set
+    theorem in F_p^n for all odd primes p >= 3 (sharp bases 2.755105^n, 4.46158^n, 6.15621^n, universal
+    strict saving c_p < p, and unconditional all-dimension exponential decay of midpoint-reducible grid
+    density on (Z/(3m)Z)^d); (2) the Graded Matrix-Weight Slice-Rank Theorem for higher-class unitriangular
+    groups U_d(F_p)^n (including p = 3 where Lazard/BCH fails), strictly beating Sabatini''s class-2 barrier
+    on U_4(F_3), U_5(F_3), U_7(F_3), and U_8(F_3); and (3) the Palindromic BCH Decoupling Theorem on U_4(F_p)^n
+    (all primes p >= 5), strictly beating all superadditive coordinate gradings (8780.66^n on U_4(F_5)^n
+    and 61399^n on U_4(F_7)^n). 11 isolated Palomar targets verified across five independent Lean 4.35.0
+    kernels.'
+  authors:
+  - 'Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648, GitHub: 0thernes)'
+  responsible_maintainers:
+  - Alexander Stephen Donahue (@0thernes)
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.GR
+  - math.NT
+  - cs.LO
+  msc2020:
+  - 11B25
+  - 05D10
+  - 20F18
+  - 03B35
+  - 68V15
+sources:
+- title: Graded Matrix-Weight and Palindromic BCH Slice-Rank Bounds on Higher-Class Unitriangular Groups
+    and Universal Ellenberg-Gijswijt Decay
+  authors:
+  - Alexander Stephen Donahue
+  id: https://github.com/0thernes/erdos142-nilpotent-slice-rank-eg
+  type: original-proof
+  relationship: other
+  author_endorsement: participated
+  note: 'Original zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX preprint (not externally peer reviewed);
+    Erdos Problem #142 remains open.'
+- title: On large subsets of F_q^n with no three-term arithmetic progression
+  authors:
+  - Jordan S. Ellenberg
+  - Dion Gijswijt
+  id: https://doi.org/10.4007/annals.2017.185.1.8
+  type: article
+  location: Theorem 1 and Proposition 4 (F_p^n for all odd primes p >= 3)
+  relationship: formalizes
+  author_endorsement: not-contacted
+- title: Progression-free sets in class 2 and arbitrary finite groups
+  authors:
+  - Luca Sabatini
+  id: https://arxiv.org/abs/2611.14464
+  type: article
+  location: Class-2 subgroup barrier for higher-class unitriangular groups U_d(F_p)^n
+  relationship: other
+  author_endorsement: not-contacted
+  note: Strictly improves Sabatini's class-2 subgroup coset bound on nilpotency class >= 3 unitriangular
+    groups via direct graded matrix-weight slice rank and Palindromic BCH decoupling.
+status:
+  scope: '11 Palomar-isolated zero-Mathlib Lean 4.35.0 theorems verified across five independent kernels
+    (lean, leanchecker, leanchecker-paranoid, con-leche, con-ron, nanoda_bin); Erdos Problem #142 remains
+    open.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: GradedSliceRank.Palomar.ellenberg_gijswijt_F3_sharp
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: GradedSliceRank.Palomar.ellenberg_gijswijt_F5_sharp
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: GradedSliceRank.Palomar.ellenberg_gijswijt_F7_sharp
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: GradedSliceRank.Palomar.ellenberg_gijswijt_universal_saving
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: GradedSliceRank.Palomar.torus_reducible_all_dim_exp_decay
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: GradedSliceRank.Palomar.unitriangular_U4_F3_beats_sabatini
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: GradedSliceRank.Palomar.unitriangular_U5_F3_beats_sabatini
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: GradedSliceRank.Palomar.unitriangular_U7_F3_beats_sabatini
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: GradedSliceRank.Palomar.unitriangular_U8_F3_beats_sabatini
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: GradedSliceRank.Palomar.unitriangular_U4_F5_palindromic_878066
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: GradedSliceRank.Palomar.unitriangular_U4_F7_palindromic_61399
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: manual
+    prompting_notes: Alexander Stephen Donahue directed problem selection, mathematical frontier targeting,
+      independent verification criteria, falsification controls, and manuscript review.
+  - method: agent
+    models:
+    - Gemini (Antigravity)
+    - Claude / Codex (local agentic workflows)
+    framework: Antigravity
+    tool_setup: Zero-Mathlib Lean 4.35.0, five independent kernel checkers (lean, leanchecker, leanchecker-paranoid,
+      con-leche, con-ron, nanoda_bin), exact Python/C++20 oracles, Tectonic AMS-LaTeX.
+  notes: AI-assisted research and formalization under human direction; every headline theorem is independently
+    verified across five operational Lean 4.35.0 kernels with zero sorry and zero custom axioms.
+review:
+  status: self-assessed
+  notes: Not externally peer reviewed. Independently verified across five operational Lean 4.35.0 kernels
+    (lean, leanchecker --fresh, leanchecker-paranoid --fresh, leanexport -> con-leche --verified, con-ron
+    --verified, nanoda_bin), exact Challenge/Solution signature match, live negative tamper tests, and
+    independent Python/C++20 oracles. (Bundled lean4lean returns incompatible header on Lean 4.35.0 module
+    .olean files and is recorded as N/A.)

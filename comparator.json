@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GradedSliceRank.Palomar.ellenberg_gijswijt_F3_sharp",
+    "GradedSliceRank.Palomar.ellenberg_gijswijt_F5_sharp",
+    "GradedSliceRank.Palomar.ellenberg_gijswijt_F7_sharp",
+    "GradedSliceRank.Palomar.ellenberg_gijswijt_universal_saving",
+    "GradedSliceRank.Palomar.torus_reducible_all_dim_exp_decay",
+    "GradedSliceRank.Palomar.unitriangular_U4_F3_beats_sabatini",
+    "GradedSliceRank.Palomar.unitriangular_U5_F3_beats_sabatini",
+    "GradedSliceRank.Palomar.unitriangular_U7_F3_beats_sabatini",
+    "GradedSliceRank.Palomar.unitriangular_U8_F3_beats_sabatini",
+    "GradedSliceRank.Palomar.unitriangular_U4_F5_palindromic_878066",
+    "GradedSliceRank.Palomar.unitriangular_U4_F7_palindromic_61399"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

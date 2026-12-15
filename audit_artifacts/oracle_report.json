@@ -1,0 +1,143 @@
+{
+  "exact_checks": [
+    {
+      "name": "EG_F3",
+      "exact_ok": true,
+      "certified_base": 2.755105,
+      "true_chernoff_at_uv": 2.75510462
+    },
+    {
+      "name": "EG_F5",
+      "exact_ok": true,
+      "certified_base": 4.46158,
+      "true_chernoff_at_uv": 4.46157795
+    },
+    {
+      "name": "EG_F7",
+      "exact_ok": true,
+      "certified_base": 6.15621,
+      "true_chernoff_at_uv": 6.15620552
+    },
+    {
+      "name": "Universal_EG_primes_3_to_53",
+      "exact_ok": true,
+      "count": 15
+    },
+    {
+      "name": "U4_F3",
+      "exact_ok": true,
+      "order": 729,
+      "certified_base": 474.24,
+      "sabatini_class2_lb": 476.224,
+      "beats_sabatini": true
+    },
+    {
+      "name": "U4_F5",
+      "exact_ok": true,
+      "order": 15625,
+      "certified_base": 8782.38,
+      "sabatini_class2_lb": 8839.1798,
+      "beats_sabatini": true
+    },
+    {
+      "name": "U5_F3",
+      "exact_ok": true,
+      "order": 59049,
+      "certified_base": 29691.0,
+      "sabatini_class2_lb": 29877.6536,
+      "beats_sabatini": true
+    },
+    {
+      "name": "U5_F5",
+      "exact_ok": true,
+      "order": 9765625,
+      "certified_base": 3879898.0,
+      "sabatini_class2_lb": 3925067.6813,
+      "beats_sabatini": true
+    },
+    {
+      "name": "U7_F3",
+      "exact_ok": true,
+      "order": 10460353203,
+      "certified_base": 2634515671.0,
+      "sabatini_class2_lb": 2678022554.5959,
+      "beats_sabatini": true
+    },
+    {
+      "name": "U8_F3",
+      "exact_ok": true,
+      "order": 22876792454961,
+      "certified_base": 3742593812185.0,
+      "sabatini_class2_lb": 3826015510413.6973,
+      "beats_sabatini": true
+    },
+    {
+      "name": "U4_F5_Palindromic_BCH",
+      "exact_ok": true,
+      "subadditive_ab": [
+        10,
+        19
+      ],
+      "certified_base": 8780.66,
+      "superadditive_global_min": 8782.185,
+      "sabatini_class2_min": 8839.187
+    },
+    {
+      "name": "U4_F7_Palindromic_BCH",
+      "exact_ok": true,
+      "subadditive_ab": [
+        8,
+        15
+      ],
+      "certified_base": 61399.0,
+      "superadditive_global_min": 61409.57,
+      "sabatini_class2_min": 61896.11
+    },
+    {
+      "name": "Palindromic_BCH_800_Random_Fp_Trials",
+      "exact_ok": true
+    }
+  ],
+  "asymptotic_d_to_inf_reference_float": [
+    {
+      "p": 3,
+      "c_p": 2.7551046,
+      "abelian_limit_frac": 0.5,
+      "sabatini_class2_limit_frac": 0.666667,
+      "graded_matrix_limit_frac": 0.675445,
+      "beats_2_thirds": true
+    },
+    {
+      "p": 5,
+      "c_p": 4.4615778,
+      "abelian_limit_frac": 0.5,
+      "sabatini_class2_limit_frac": 0.666667,
+      "graded_matrix_limit_frac": 0.676784,
+      "beats_2_thirds": true
+    },
+    {
+      "p": 7,
+      "c_p": 6.1562049,
+      "abelian_limit_frac": 0.5,
+      "sabatini_class2_limit_frac": 0.666667,
+      "graded_matrix_limit_frac": 0.677613,
+      "beats_2_thirds": true
+    },
+    {
+      "p": 11,
+      "c_p": 9.5336854,
+      "abelian_limit_frac": 0.5,
+      "sabatini_class2_limit_frac": 0.666667,
+      "graded_matrix_limit_frac": 0.678555,
+      "beats_2_thirds": true
+    },
+    {
+      "p": 13,
+      "c_p": 11.219908,
+      "abelian_limit_frac": 0.5,
+      "sabatini_class2_limit_frac": 0.666667,
+      "graded_matrix_limit_frac": 0.678845,
+      "beats_2_thirds": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+name = "GradedSliceRank"
+version = "1.0.0"
+defaultTargets = ["GradedSliceRank", "Solution", "VerifyAxioms"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "GradedSliceRank"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "VerifyAxioms"

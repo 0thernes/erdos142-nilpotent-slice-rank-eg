@@ -1,0 +1,35 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{CrootLevPach2017}
+Ernie Croot, Vsevolod~F. Lev, and P{\'e}ter~P{\'a}l Pach,
+  \emph{Progression-free sets in {$\mathbb{Z}_4^n$} are exponentially small},
+  Annals of Mathematics \textbf{185} (2017), no.~1, 331--337.
+
+\bibitem{DahmenHolzlLewis2019}
+Sander~R. Dahmen, Johannes H{\"o}lzl, and Robert~Y. Lewis, \emph{Formalizing
+  the solution to the cap set problem}, 10th International Conference on
+  Interactive Theorem Proving (ITP 2019), LIPIcs, vol. 141, 2019,
+  pp.~15:1--15:19.
+
+\bibitem{EllenbergGijswijt2017}
+Jordan~S. Ellenberg and Dion Gijswijt, \emph{On large subsets of
+  {$\mathbb{F}_q^n$} with no three-term arithmetic progression}, Annals of
+  Mathematics \textbf{185} (2017), no.~1, 339--343.
+
+\bibitem{Sabatini2026}
+Luca Sabatini, \emph{Progression-free sets in class 2 and arbitrary finite
+  groups}, arXiv preprint arXiv:2611.14464, 2026.
+
+\bibitem{Tao2016SliceRank}
+Terence Tao, \emph{A symmetric formulation of the
+  {C}root--{L}ev--{P}ach--{E}llenberg--{G}ijswijt capset bound}, Blog post,
+  What's new, 2016.
+
+\end{thebibliography}

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this formalization or white paper, please cite it as below."
+type: software
+title: "Graded Matrix-Weight and Palindromic BCH Slice-Rank Bounds on Higher-Class Unitriangular Groups and Universal Ellenberg-Gijswijt Decay"
+version: "1.0.0"
+date-released: "2026-12-14"
+license: Apache-2.0
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes/erdos142-nilpotent-slice-rank-eg"
+keywords:
+  - "Erdos Problem 142"
+  - "Lean 4"
+  - "zero-Mathlib"
+  - "Palomar"
+  - "combinatorial number theory"
