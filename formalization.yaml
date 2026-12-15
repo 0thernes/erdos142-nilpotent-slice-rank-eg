@@ -1,4 +1,4 @@
-# yaml-language-server: \=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # SPDX-License-Identifier: Apache-2.0
 version: v0.4
 project:
@@ -14,14 +14,12 @@ project:
     and 61399^n on U_4(F_7)^n). 11 isolated Palomar targets verified across five independent Lean 4.35.0
     kernels.'
   authors:
-  - name: Alexander Stephen Donahue
-    github: 0thernes
-    orcid: 0009-0006-8168-9648
+  - Alexander Stephen Donahue
   responsible_maintainers:
-  - name: Alexander Stephen Donahue
-    github: 0thernes
-    orcid: 0009-0006-8168-9648
+  - Alexander Stephen Donahue
   license: Apache-2.0
+  orcid: 0009-0006-8168-9648
+  github: 0thernes
 classification:
   arxiv:
   - math.CO
