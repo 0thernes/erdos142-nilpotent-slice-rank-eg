@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: \=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # SPDX-License-Identifier: Apache-2.0
 version: v0.4
 project:
@@ -14,9 +14,13 @@ project:
     and 61399^n on U_4(F_7)^n). 11 isolated Palomar targets verified across five independent Lean 4.35.0
     kernels.'
   authors:
-  - 'Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648, GitHub: 0thernes)'
+  - name: Alexander Stephen Donahue
+    github: 0thernes
+    orcid: 0009-0006-8168-9648
   responsible_maintainers:
-  - Alexander Stephen Donahue (@0thernes)
+  - name: Alexander Stephen Donahue
+    github: 0thernes
+    orcid: 0009-0006-8168-9648
   license: Apache-2.0
 classification:
   arxiv:
@@ -50,7 +54,8 @@ sources:
   location: Theorem 1 and Proposition 4 (F_p^n for all odd primes p >= 3)
   relationship: background
   author_endorsement: not-contacted
-  note: Foundation for the all-prime Ellenberg-Gijswijt component generalized here to higher-class unitriangular groups via graded matrix-weight slice rank and Palindromic BCH decoupling.
+  note: Foundation for the all-prime Ellenberg-Gijswijt component generalized here to higher-class unitriangular
+    groups via graded matrix-weight slice rank and Palindromic BCH decoupling.
 - title: Progression-free sets in class 2 and arbitrary finite groups
   authors:
   - Luca Sabatini
