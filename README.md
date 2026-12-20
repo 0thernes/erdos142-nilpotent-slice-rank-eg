@@ -1,5 +1,11 @@
 # Graded Matrix-Weight and Palindromic BCH Slice-Rank Bounds on Higher-Class Unitriangular Groups and Ellenberg–Gijswijt in Zero-Mathlib Lean 4
 
+[Revised paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Reproduction guide](REPLICATION.md) · [Statement checks](STATEMENT_FIDELITY.md)
+
+The finite Lean inequalities retain their constants. The paper separately explains how Cartesian powers remove a fixed prefactor. Floating-point projections for large matrix dimensions are numerical illustrations.
+
+[CITATION.cff](CITATION.cff) and [VERSION](VERSION) identify the original 1.0.0 edition. The subsequent [software release v1.0.1](https://github.com/0thernes/erdos142-nilpotent-slice-rank-eg/releases/tag/v1.0.1) points to [commit 26f18aa7ae](https://github.com/0thernes/erdos142-nilpotent-slice-rank-eg/tree/26f18aa7ae23cd5576eda9f2f85a84908d1af149). The revised paper and replay checks on this branch postdate those tags. Include the commit you actually verified when reporting results.
+
 ## Verify the Lean dependencies
 
 The 28 core declarations include 25 that use `Classical.choice`, two that use only `propext` and `Quot.sound`, and one with no axioms. All 11 comparator targets use `propext`, `Quot.sound` and `Classical.choice`.
@@ -11,6 +17,8 @@ lake build
 python3 -B scripts/test_dependencies.py
 python3 -B scripts/check_dependencies.py
 ```
+
+To run the complete Lean workflow including fresh kernel replay and the positive and negative controls, run `python3 -B scripts/verify_six_kernels.py --core`. The [replication guide](REPLICATION.md) describes the distinct scope of the extended run.
 
 The [checker](scripts/check_dependencies.py) requires one exact report for each of 39 declarations in [VerifyAxioms.lean](VerifyAxioms.lean), including the 11 targets in [comparator.json](comparator.json). It fails on a missing or repeated report, a changed dependency set or a failed Lean process. This checks dependencies of these named declarations. Statement comparison and the mathematical interpretation of the hypotheses require separate review.
 
@@ -50,7 +58,7 @@ An *admissible superadditive matrix-coordinate grading* on `U_4(𝔽_p)` assigns
 ## Verification Summary (Palomar CI vs. Local Self-Assessment)
 
 - **Palomar Registry Mechanical Verification:** Prior submission `kbx5yfxne5ya` (`PalomarSubmission` run `49483914068`, `1m 51s`) passed mechanical verification across all 11 selected declarations using Lean `4.35.0`, `con-ron` (from Lean `4.37.0-rc2`), and `NanoDa`.
-- **Local Self-Assessment (`audit_artifacts/six_kernel_report.json`):** Independently checked locally with primary Lean `4.35.0` (`lake build`), two Lean kernel checker modes (`leanchecker --fresh`, `leanchecker-paranoid --fresh`), three independent external kernel implementations (`con-leche --verified`, `con-ron --verified`, `nanoda_bin`), exact `Challenge`/`Solution` signature checks, a negative tamper test, and an exact Python oracle. Bundled `lean4lean` returned `incompatible header` on Lean `4.35.0` `module` `.olean` files (`N/A`).
+- [Historical verification record](audit_artifacts/six_kernel_report.json). The Lean build and the two checker modes use Lean's kernel. The archived runs also cover three external tools. The attempted `lean4lean` run failed to read the file header.
 - **Axioms:** All 11 selected declarations depend strictly on `[propext, Classical.choice, Quot.sound]`, with zero `sorry`, zero `admit`, zero `native_decide`, and zero custom axioms.
 
 ## Honest Boundary Notice

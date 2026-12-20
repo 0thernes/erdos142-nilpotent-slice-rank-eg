@@ -5,9 +5,8 @@
 Independent Non-Lean Exact Arithmetic Oracle for Pillar 1
 (`01_Graded_SliceRank_Nilpotent_EG`).
 
-Recomputes every numerical constant, Chernoff inequality, Sabatini class-2 comparison,
-exact unitriangular group identity, Palindromic-BCH identity, and asymptotic d -> infinity
-exponent ratio using pure exact Python arbitrary-precision integers & Fractions (zero Lean).
+Checks the specified integer inequalities and finite identities. Floating-point
+asymptotic comparisons are numerical reference values only.
 """
 
 import json
@@ -15,6 +14,9 @@ import math
 import pathlib
 import random
 from fractions import Fraction
+
+if not __debug__:
+    raise SystemExit("The numerical checks require assertions. Run without -O.")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -184,8 +186,8 @@ def verify_exact_inequalities():
         })
 
     out = {"exact_checks": checks, "asymptotic_d_to_inf_reference_float": asymp}
-    out_dir = ROOT / "audit_artifacts"
-    out_dir.mkdir(exist_ok=True)
+    out_dir = ROOT / ".lake" / "verification"
+    out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "oracle_report.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(json.dumps(out, indent=2))
     print("\nALL INDEPENDENT ORACLE CHECKS PASSED!")
