@@ -8,7 +8,7 @@ Copyright (c) 2026 Alexander Stephen Donahue
 
 # Constructive Prime Finite Field `𝔽_p` and Fermat's Little Theorem (Zero Mathlib)
 
-Zero-Mathlib, zero-`Classical.choice` foundation for finite fields `𝔽_p = Fin p`
+Zero-Mathlib foundation for finite fields `𝔽_p = Fin p`
 where `IsPrimeNat p`:
   - Field operations (`fpZero`, `fpOne`, `fpAdd`, `fpNeg`, `fpSub`, `fpMul`, `fpInv`, `fpPow`)
   - Complete ring and field axioms (`fpMul_inv_cancel`, `fpMul_eq_zero`, etc.)
@@ -225,7 +225,7 @@ theorem fpMul_left_cancel {p : Nat} (hp : IsPrimeNat p) {a b c : Fp p}
   · exact absurd h0 ha
   · exact (fpSub_eq_zero_iff hp0 b c).mp hbc
 
-/-- Constructive search for a multiplicative inverse in `Fin p` (zero `Classical.choice`). -/
+/-- Constructive search for a multiplicative inverse in `Fin p`. -/
 def fpInvSearch (p : Nat) (hp : 0 < p) (a : Fp p) : Nat → Fp p
   | 0 => fpZero p hp
   | k + 1 =>
@@ -598,7 +598,7 @@ theorem fpInv_mul_cancel {p : Nat} (hp : IsPrimeNat p) {a : Fp p}
     fpMul (fpInv p (isPrimeNat_pos hp) a) a = fpOne p (isPrimeNat_gt_one hp) := by
   rw [fpMul_comm]; exact fpMul_inv_cancel hp ha
 
-/-- **Fermat's Little Theorem in `𝔽_p`** (constructive, zero Mathlib, zero `Classical.choice`). -/
+/-- **Fermat's Little Theorem in `𝔽_p`** (constructive, zero Mathlib). -/
 theorem fpPow_pred_eq_one {p : Nat} (hp : IsPrimeNat p) {a : Fp p}
     (ha : a ≠ fpZero p (isPrimeNat_pos hp)) :
     fpPow p (isPrimeNat_gt_one hp) a (p - 1) = fpOne p (isPrimeNat_gt_one hp) := by

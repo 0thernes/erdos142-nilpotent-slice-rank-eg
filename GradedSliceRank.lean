@@ -17,7 +17,7 @@ Copyright (c) 2026 Alexander Stephen Donahue
 
 # GradedSliceRank — Master Module Index
 
-Zero-Mathlib, zero-`Classical.choice`, six-kernel verified Lean 4.35.0 formalization of:
+Zero-Mathlib Lean 4.35.0 formalization of:
   1. Ellenberg–Gijswijt exponential cap-set theorem in `𝔽_p^n` (all odd primes `p ≥ 3`,
      sharp explicit constants `2.755105^n`, `4.46158^n`, `6.15621^n`, plus universal
      `c_p < p` saving and all-dimension torus-reducibility exponential decay).

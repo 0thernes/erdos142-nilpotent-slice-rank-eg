@@ -47,7 +47,7 @@ def mkUT4 {p : Nat} (x01 x02 x03 x12 x13 x23 : Fp p) : UTMat p 4 :=
 def cap4_F3_2 : List (VecFp 3 2) :=
   [mkVec3_2 0 0, mkVec3_2 0 1, mkVec3_2 1 0, mkVec3_2 1 1]
 
-/-- Decidable checker for `Is3APFreeFp p n A` on finite lists (zero `Classical.choice`). -/
+/-- Decidable checker for `Is3APFreeFp p n A` on finite lists. -/
 def is3APFreeFpBool {p n : Nat} (A : List (VecFp p n)) : Bool :=
   A.all (fun x => A.all (fun y => A.all (fun z =>
     if (List.finRange n).all (fun j => fpAdd (x j) (z j) == fpAdd (y j) (y j)) then
@@ -88,7 +88,7 @@ theorem cap9_F3_3_3apFree : Is3APFreeFp 3 3 cap9_F3_3 :=
   is3APFreeFp_of_bool (by decide)
 
 /-- Decidable checker for `IsRight3APFreeUT p d n hp S` via the algebraic criterion
-    `b * a⁻¹ * b = c → a = b ∧ b = c` (zero `Classical.choice`). -/
+    `b * a⁻¹ * b = c → a = b ∧ b = c`. -/
 def isRight3APFreeUTBool {p d n : Nat} (hp : 0 < p) (S : List (Fin n → UTMat p d)) : Bool :=
   S.all (fun a => S.all (fun b => S.all (fun c =>
     if (List.finRange n).all (fun l =>

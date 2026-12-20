@@ -11,7 +11,7 @@ Copyright (c) 2026 Alexander Stephen Donahue
 # Ellenberg–Gijswijt Cap-Set Theorem, Kleinberg–Sawin–Speyer Tricolored Bound,
 # Universal Odd-Prime Exponential Saving, and All-Dimension Torus Reducible Decay
 
-Zero-Mathlib, zero-`Classical.choice` Lean 4.35.0 formalization of:
+Zero-Mathlib Lean 4.35.0 formalization of:
   1. `tricolored_sum_free_bound`: Kleinberg–Sawin–Speyer / Tao tricolored sum-free
      bound in `𝔽_p^n` for ALL primes `p` and ALL dimensions `n`:
        `M ≤ 3 * lowWtCount p n (fun _ => 1) (n * (p - 1) / 3)`
@@ -80,7 +80,7 @@ theorem sumZeroInd_eq_zero_of_ne {p n : Nat} (hp : IsPrimeNat p) {x y z : VecFp 
     sumZeroInd p n (isPrimeNat_gt_one hp) x y z = fpZero p (isPrimeNat_pos hp) := by
   have hp0 := isPrimeNat_pos hp
   have hp1 := isPrimeNat_gt_one hp
-  -- Constructively locate a nonzero coordinate via `findFirst` (zero `Classical.choice`)
+  -- Constructively locate a nonzero coordinate via `findFirst`
   cases hf : findFirst (List.finRange n) (fun j => (fpAdd (x j) (fpAdd (y j) (z j))).val != 0) with
   | none =>
     exfalso
@@ -143,7 +143,7 @@ theorem tricolored_sum_free_chernoff {α : Type} [DecidableEq α] {p n : Nat} (h
 
 /-! ### 2. Ellenberg–Gijswijt Theorem for 3-AP-Free Sets in `𝔽_p^n` (All Odd Primes `p ≥ 3`) -/
 
-/-- Constructive `DecidableEq` instance on `VecFp p K` (zero `Classical.choice`). -/
+/-- Constructive `DecidableEq` instance on `VecFp p K`. -/
 instance instDecidableEqVecFp {p K : Nat} : DecidableEq (VecFp p K) := fun e₁ e₂ =>
   if h : vecEqBool e₁ e₂ = true then
     isTrue ((vecEqBool_iff e₁ e₂).mp h)
@@ -459,7 +459,7 @@ private theorem lower_fifth_pow (p : Nat) (hp : 5 ≤ p) :
         _ = 3125 * k ^ (k + 1) * k ^ k := by
             rw [Nat.mul_assoc, ← Nat.pow_add, show k + 1 + k = 2 * k + 1 by omega]
 
-/-- **Universal Strict Exponential Saving Theorem (ALL `p ≥ 3`, Zero Real Analysis, Zero `Classical.choice`):**
+/-- **Universal Strict Exponential Saving Theorem (ALL `p ≥ 3`, Zero Real Analysis):**
     At `u = p - 1, v = p`, the Ellenberg–Gijswijt base is STRICTLY LESS THAN `p` for EVERY `p ≥ 3`:
       `(genFactor p (p - 1) p 1)^3 < p^3 * ((p - 1)^(p - 1) * p^(2 * (p - 1)))`. -/
 theorem universal_eg_strict_saving (p : Nat) (hp : 3 ≤ p) :

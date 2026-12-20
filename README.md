@@ -1,7 +1,21 @@
 # Graded Matrix-Weight and Palindromic BCH Slice-Rank Bounds on Higher-Class Unitriangular Groups and Ellenberg–Gijswijt in Zero-Mathlib Lean 4
 
+## Verify the Lean dependencies
+
+The 28 core declarations include 25 that use `Classical.choice`, two that use only `propext` and `Quot.sound`, and one with no axioms. All 11 comparator targets use `propext`, `Quot.sound` and `Classical.choice`.
+
+Run these commands from the repository root with Lean 4.35.0 and Python 3.11 or later.
+
+```sh
+lake build
+python3 -B scripts/test_dependencies.py
+python3 -B scripts/check_dependencies.py
+```
+
+The [checker](scripts/check_dependencies.py) requires one exact report for each of 39 declarations in [VerifyAxioms.lean](VerifyAxioms.lean), including the 11 targets in [comparator.json](comparator.json). It fails on a missing or repeated report, a changed dependency set or a failed Lean process. This checks dependencies of these named declarations. Statement comparison and the mathematical interpretation of the hypotheses require separate review.
+
 - **Author:** Alexander Stephen Donahue (Independent Researcher, Spokane, Washington, USA)
-- **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **GitHub:** [https://github.com/0thernes](https://github.com/0thernes) · **Email:** `0_0@0thernes.art`
+- **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · [GitHub](https://github.com/0thernes)
 - **Release Version:** `v1.0.0` (Zenodo DOI [`10.5281/zenodo.25225153`](https://doi.org/10.5281/zenodo.25225153) · SWHID `swh:1:snp:c9d0199bcbda76066efb3b734ce042935ded7567`) · **Status:** *Not peer reviewed*
 - **License:** **Apache-2.0** (`LICENSE` governs the entire repository snapshot, including code, documentation, and included manuscript files).
 

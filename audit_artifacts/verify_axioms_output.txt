@@ -28,3 +28,18 @@
 'GradedSliceRank.order_two_exists_in_U4_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GradedSliceRank.ut4_F3_class3_witness' depends on axioms: [propext, Quot.sound]
 'GradedSliceRank.palWt_10_19_not_superadditive' depends on axioms: [propext, Quot.sound]
+'GradedSliceRank.Palomar.ellenberg_gijswijt_F3_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedSliceRank.Palomar.ellenberg_gijswijt_F5_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedSliceRank.Palomar.ellenberg_gijswijt_F7_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedSliceRank.Palomar.ellenberg_gijswijt_universal_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedSliceRank.Palomar.torus_reducible_all_dim_exp_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedSliceRank.Palomar.unitriangular_U4_F3_beats_sabatini' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedSliceRank.Palomar.unitriangular_U5_F3_beats_sabatini' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedSliceRank.Palomar.unitriangular_U7_F3_beats_sabatini' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedSliceRank.Palomar.unitriangular_U8_F3_beats_sabatini' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GradedSliceRank.Palomar.unitriangular_U4_F5_palindromic_878066' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GradedSliceRank.Palomar.unitriangular_U4_F7_palindromic_61399' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -11,7 +11,7 @@ Copyright (c) 2026 Alexander Stephen Donahue
 # Constructive Steinitz Exchange and Tao's 3-Tensor Slice-Rank Theorem (Zero Mathlib)
 
 Proves over every prime finite field `𝔽_p` (`IsPrimeNat p`), strictly constructively
-(zero `Classical.choice`, zero Mathlib):
+(zero Mathlib):
   1. `steinitz_dep`: Any `> d` vectors in `𝔽_p^d` admit a nontrivial linear dependence.
   2. `diag_matrix_rank_le`: A diagonal `m × m` matrix with nonzero diagonal entries
      cannot be written as a sum of fewer than `m` rank-1 matrices.
@@ -392,7 +392,7 @@ theorem exists_ker_large_support {α : Type} [DecidableEq α] {p : Nat} (hp : Is
 
 /-! ### 4. Tao's 3-Tensor Slice-Rank Theorem -/
 
-/-- **Tao's Slice-Rank Lemma (2016) over any prime field `𝔽_p` (Zero Mathlib, Zero `Classical.choice`):**
+/-- **Tao's Slice-Rank Lemma (2016) over any prime field `𝔽_p` (Zero Mathlib):**
     If a 3-tensor `T : α → α → α → 𝔽_p` is diagonal with nonzero diagonal on a duplicate-free
     list `A`, and `T` decomposes as a sum of `r₁ + r₂ + r₃` rank-1 slices along the three modes,
     then `A.length ≤ r₁ + r₂ + r₃`. -/

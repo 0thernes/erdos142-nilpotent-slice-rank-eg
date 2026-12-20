@@ -10,7 +10,7 @@ Copyright (c) 2026 Alexander Stephen Donahue
 
 # Graded Matrix-Weight Slice-Rank Bounds for Arbitrary-Class Unitriangular Groups `U_d(𝔽_p)^n`
 
-Genuinely novel, zero-Mathlib, zero-`Classical.choice` Lean 4.35.0 formalization of the
+Zero-Mathlib Lean 4.35.0 formalization of the
 **Graded Matrix-Weight Slice-Rank Theorem** for upper-unitriangular groups `U_d(𝔽_p)^n`
 of arbitrary nilpotency class `c = d - 1` and every odd prime `p ≥ 3` (including `p = 3`
 where the Lazard/BCH correspondence fails!):
@@ -76,7 +76,7 @@ theorem nodup_upperPairs (d : Nat) : (upperPairs d).Nodup := by
     obtain ⟨j₂, _, heq⟩ := List.mem_map.mp hy₂
     exact hne (Prod.mk.inj heq).1.symm
 
-/-- Locate the index of `(i, j)` inside `upperPairs d` (constructive, zero `Classical.choice`). -/
+/-- Locate the index of `(i, j)` inside `upperPairs d` (constructive). -/
 def findPairIdxAux (target : Nat × Nat) : List (Nat × Nat) → Nat → Option Nat
   | [], _ => none
   | x :: xs, pos => if x == target then some pos else findPairIdxAux target xs (pos + 1)
@@ -1013,7 +1013,7 @@ theorem liftedWt_genProd_eq (p d n : Nat) (w : Nat → Nat → Nat) (u v : Nat) 
     rw [hup, hnil]
     simp [natProd]
 
-/-- Constructive `DecidableEq` on `Fin n → UTMat p d` (zero `Classical.choice`). -/
+/-- Constructive `DecidableEq` on `Fin n → UTMat p d`. -/
 instance instDecidableEqUTPow {p d n : Nat} : DecidableEq (Fin n → UTMat p d) := fun x y =>
   if h : vecEqBool (flattenUT x) (flattenUT y) = true then
     isTrue (by
@@ -1023,7 +1023,7 @@ instance instDecidableEqUTPow {p d n : Nat} : DecidableEq (Fin n → UTMat p d) 
     isFalse (fun heq => h ((vecEqBool_iff _ _).mpr (congrArg flattenUT heq)))
 
 /-- **MAIN THEOREM — GRADED MATRIX-WEIGHT SLICE-RANK BOUND FOR `U_d(𝔽_p)^n` (ALL ODD PRIMES `p ≥ 3`,
-    ALL MATRIX SIZES `d ≥ 2`, ALL `n : Nat`, ALL SUPERADDITIVE WEIGHTS `w`, ZERO `Classical.choice`):**
+    ALL MATRIX SIZES `d ≥ 2`, ALL `n : Nat`, ALL SUPERADDITIVE WEIGHTS `w`):**
     For EVERY duplicate-free right 3-AP-free subset `S ⊆ U_d(𝔽_p)^n` and EVERY `u ≤ v`:
       `|S|^3 * (u^((p-1)*W) * v^(2*(p-1)*W))^n ≤ 27 * (utGenProd p d w u v)^(3*n)`. -/
 theorem unitriangular_graded_chernoff {p d n : Nat} (hp : IsPrimeNat p)

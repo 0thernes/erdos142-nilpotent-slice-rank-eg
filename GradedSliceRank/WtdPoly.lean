@@ -10,7 +10,7 @@ Copyright (c) 2026 Alexander Stephen Donahue
 
 # Weighted Reduced Polynomials, Master Slice-Rank Extraction, and Exact Generating-Function Chernoff Bounds
 
-Zero-Mathlib, zero-`Classical.choice` engine connecting:
+Zero-Mathlib engine connecting:
   1. Reduced monomials `e : Fin K → Fp p` with coordinate weights `w : Fin K → Nat`.
   2. Automatic Fermat exponent reduction (`fpExpAdd`) preserving weighted degree bounds.
   3. `WtdPoly p hp K w D F`: weighted-degree-≤-D polynomial representation of 3-tensors
@@ -632,7 +632,7 @@ theorem fsum_group_by {α β : Type} (p : Nat) (hp : 0 < p)
           simp [hrest, fpAdd_zero hp]
     exact hsingle B hBnd htB
 
-/-- **Master Graded Polynomial Slice-Rank Extraction Theorem (Zero Mathlib, Zero `Classical.choice`):**
+/-- **Master Graded Polynomial Slice-Rank Extraction Theorem (Zero Mathlib):**
     If `F` has weighted degree ≤ `D` on `(𝔽_p^K)³` and restricts to a nonzero diagonal 3-tensor
     on a duplicate-free collection `TList` via `(ax, ay, az)`, then
       `TList.length ≤ 3 * lowWtCount p K w (D / 3)`. -/
@@ -922,7 +922,7 @@ theorem lowWtCount_chernoff_cube {p K u v : Nat} (w : Fin K → Nat) (huv : u �
 
 /-- **Master Cube-Form Graded Slice-Rank Exponential Bound:**
     If `F` has weighted degree ≤ `maxWt p K w` on `(𝔽_p^K)³` and is nonzero diagonal on `TList`,
-    then for EVERY `u ≤ v` (no floor loss, no real numbers, no `Classical.choice`!):
+    then for EVERY `u ≤ v` (no floor loss, no real numbers):
       `TList.length^3 * u^maxWt * v^(2 * maxWt) ≤ 27 * (genProd p K w u v)^3`. -/
 theorem wtdPoly_diag_chernoff_cube {α : Type} [DecidableEq α] {p K : Nat} (hp : IsPrimeNat p)
     (w : Fin K → Nat) (F : VecFp p K → VecFp p K → VecFp p K → Fp p)

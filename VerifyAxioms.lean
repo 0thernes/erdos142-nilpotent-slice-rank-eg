@@ -1,6 +1,7 @@
 module
 
 public import GradedSliceRank
+public import Solution
 
 @[expose] public section
 
@@ -10,8 +11,8 @@ Copyright (c) 2026 Alexander Stephen Donahue
 
 # Verbatim Axiom Audit for `GradedSliceRank`
 
-Audits every headline theorem in Pillar 1. All declarations are constructive
-(zero Mathlib, zero `Classical.choice`, zero `sorry`, zero `native_decide`, zero custom axioms).
+The first 28 reports cover core results. The last 11 cover the comparator targets.
+The dependency check distinguishes declarations that use Classical.choice.
 -/
 
 #print axioms GradedSliceRank.tao_slice_rank_diag
@@ -42,3 +43,15 @@ Audits every headline theorem in Pillar 1. All declarations are constructive
 #print axioms GradedSliceRank.order_two_exists_in_U4_F2
 #print axioms GradedSliceRank.ut4_F3_class3_witness
 #print axioms GradedSliceRank.palWt_10_19_not_superadditive
+
+#print axioms GradedSliceRank.Palomar.ellenberg_gijswijt_F3_sharp
+#print axioms GradedSliceRank.Palomar.ellenberg_gijswijt_F5_sharp
+#print axioms GradedSliceRank.Palomar.ellenberg_gijswijt_F7_sharp
+#print axioms GradedSliceRank.Palomar.ellenberg_gijswijt_universal_saving
+#print axioms GradedSliceRank.Palomar.torus_reducible_all_dim_exp_decay
+#print axioms GradedSliceRank.Palomar.unitriangular_U4_F3_beats_sabatini
+#print axioms GradedSliceRank.Palomar.unitriangular_U5_F3_beats_sabatini
+#print axioms GradedSliceRank.Palomar.unitriangular_U7_F3_beats_sabatini
+#print axioms GradedSliceRank.Palomar.unitriangular_U8_F3_beats_sabatini
+#print axioms GradedSliceRank.Palomar.unitriangular_U4_F5_palindromic_878066
+#print axioms GradedSliceRank.Palomar.unitriangular_U4_F7_palindromic_61399

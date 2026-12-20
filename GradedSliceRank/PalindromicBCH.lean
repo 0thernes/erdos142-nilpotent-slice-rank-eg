@@ -10,7 +10,7 @@ Copyright (c) 2026 Alexander Stephen Donahue
 
 # Palindromic BCH Decoupling & Subadditive Slice-Rank Bounds for `U_4(𝔽_p)^n` (`p ≥ 5`)
 
-Genuinely novel, zero-Mathlib, zero-`Classical.choice` Lean 4.35.0 formalization of the
+Zero-Mathlib Lean 4.35.0 formalization of the
 **Palindromic Baker–Campbell–Hausdorff Decoupling Theorem** for class-3 unitriangular groups
 `U_4(𝔽_p)^n` (all primes `p ≥ 5`):
 
