@@ -67,7 +67,7 @@ In recent work on non-abelian $3$-AP-free sets (sets avoiding nontrivial right p
 \end{equation}
 where $c_p = \inf_{0 < t < 1} t^{-(p-1)/3}(1 + t + \dots + t^{p-1})$ is the Ellenberg--Gijswijt constant over $\F_p$. Extending the polynomial method directly past nilpotency class~$2$ without losing to coset decomposition has remained an open problem.
 
-On the formal verification frontier, although Dahmen, H\"olzl, and Lewis~\cite{DahmenHolzlLewis2019} formalized the Ellenberg--Gijswijt theorem in Lean~3, no Lean~4 formalization of Ellenberg--Gijswijt existed prior to this work.
+On the formal verification frontier, although Dahmen, H\"olzl, and Lewis~\cite{DahmenHolzlLewis2019} formalized the Ellenberg--Gijswijt theorem in Lean~3, we present a zero-Mathlib Lean~4 implementation here. We do not assert priority over all other Lean~4 formalizations.
 
 \subsection{Summary of Main Theorems}
 
@@ -115,7 +115,7 @@ Take cube roots, divide by the positive monomial factor and put $t=u/v$.
   gives $|S|\le 3c^k$ in every dimension $k$, applying it to $A^m$ in dimension
   $mn$ gives $|A|\le 3^{1/m}c^n$ for every positive integer $m$.
   Taking $m\to\infty$ yields $|A|\le c^n$. We use this argument for the bases
-  displayed without the factor $3$. It is separate from the cubed integer
+  displayed without the factor $3$. In particular, these are corollaries on paper; the selected Lean absolute bounds retain that factor. It is separate from the cubed integer
   inequality~\eqref{eq:graded-chernoff}.
   
 Evaluating Theorem~\ref{thm:graded-ut} at explicit integer superadditive weights improves on Sabatini's class-2 subgroup barrier~\eqref{eq:sabatini-barrier} across every higher-class family tested (Table~\ref{tab:ut-separation}), including characteristic $p = 3$ where BCH and Lazard are completely unavailable.
@@ -255,7 +255,7 @@ In $\cN_4(\F_p)$, any product $A B C$ of three strictly upper-triangular $4 \tim
 Hence, in Lie coordinates $(X, Y, Z) \in \cN_4(\F_p)^3$:
 \begin{itemize}
   \item Every entry $(i,k) \in \{(0,1),(1,2),(2,3),(0,2),(1,3)\}$ satisfies the exact linear equation $Z_{ik} - 2Y_{ik} + X_{ik} = 0$, which has weighted degree $\le w(i,k)$ for \emph{any} weight $w(i,k) > 0$.
-  \item The entry $(0,3)$ satisfies a polynomial equation whose monomials have degree $\le \max(w(0,3),\, w(0,1) + w(1,2) + w(2,3))$, with \emph{zero dependence} on $w(0,2)$ and $w(1,3)$.
+  \item At $(0,3)$ the weighted degree is at most $\max(w(0,3), w(0,1)+w(1,2)+w(2,3))$. The cubic term depends only on the superdiagonal coordinates, not on $(0,2)$ or $(1,3)$.
 \end{itemize}
 Setting $w(0,1) = w(1,2) = w(2,3) = a$, $w(0,2) = w(1,3) = b$, and $w(0,3) = 3a$ with \emph{subadditive} $b < 2a$ makes the total weighted degree of the Lie-coordinate indicator polynomial bounded above by $(p-1)(6a + 2b)$, bypassing the matrix-coordinate constraint $b \ge 2a$. Evaluating $(a, b)$ and $t = u/v$ yields $(a, b) = (10, 19)$, $t = 54/55$ on $\U_4(\F_5)^n$ ($8780.66^n < 8782.185^n$) and $(a, b) = (8, 15)$, $t = 57/58$ on $\U_4(\F_7)^n$ ($61399^n < 61409.57^n$).
 

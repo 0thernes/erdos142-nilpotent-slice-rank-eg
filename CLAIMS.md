@@ -12,7 +12,7 @@
 - `ellenberg_gijswijt_universal_saving`: strict exponential saving `c_p < p` for EVERY odd prime `p >= 3`.
 - `torus_reducible_all_dim_exp_decay`: unconditional exponential decay on `(Z/(3m)Z)^d` for all `d, m >= 1`.
 - `unitriangular_U4_F3_beats_sabatini`, `unitriangular_U5_F3_beats_sabatini`, `unitriangular_U7_F3_beats_sabatini`, `unitriangular_U8_F3_beats_sabatini`: graded matrix-weight slice-rank bounds strictly beating Sabatini's class-2 barrier across nilpotency classes 3, 4, 6, and 7.
-- `unitriangular_U4_F5_palindromic_878066`, `unitriangular_U4_F7_palindromic_61399`: palindromic BCH subadditive bounds strictly beating BOTH Sabatini's class-2 barrier AND all superadditive matrix-coordinate gradings.
+- `unitriangular_U4_F5_palindromic_878066`, `unitriangular_U4_F7_palindromic_61399`: palindromic BCH subadditive bounds with exponential bases below the stated Sabatini class-2 benchmark and the evaluated superadditive matrix-coordinate gradings. This is not a proved infimum comparison over the full grading cone. Selected absolute bounds retain the factor 3; see the separate Cartesian-power argument in the paper.
 
 ## B. Independent Exact Computational Certificates and Oracle Checks
 

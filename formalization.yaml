@@ -6,15 +6,15 @@ project:
     Slice-Rank Bounds in Zero-Mathlib Lean 4
   description: 'Zero-Mathlib Lean 4.35.0 formalization of 11 Palomar-selected declarations: (1) four declarations
     formalizing the Ellenberg-Gijswijt exponential cap-set theorem in F_p^n (explicit rational upper estimates
-    2.755105^n, 4.46158^n, 6.15621^n and universal saving c_p < p for all odd primes p >= 3); (2) one
+    3 * 2.755105^n, 3 * 4.46158^n, 3 * 6.15621^n and universal saving c_p < p for all odd primes p >= 3); (2) one
     all-dimension exponential decay bound on (Z/(3m)Z)^d for hereditarily midpoint-reducible sets (every
     nonempty subset B contains a point y that is the midpoint of no pair of distinct endpoints x != z
-    in B); (3) four graded matrix-weight right-3-AP-free specializations over F_3 on U_4(F_3)^n (474.24^n
-    vs Sabatini class-2 base 476.224^n), U_5(F_3)^n (29691^n vs 29877.707^n), U_7(F_3)^n (2634515671^n
-    vs 2678032088.574^n), and U_8(F_3)^n (3742593812185^n vs 3826033387889.865^n); and (4) two palindromic
-    BCH specializations on U_4(F_5)^n (8780.66^n vs Sabatini 8839.187^n and evaluated superadditive Chernoff
-    8782.185^n) and U_4(F_7)^n (61399^n vs Sabatini 61896.110^n and evaluated superadditive Chernoff 61409.57^n).
-    General arbitrary-class and all-primes p >= 5 theorems are project-level results in GradedSliceRank/
+    in B); (3) four graded matrix-weight right-3-AP-free specializations over F_3 on U_4(F_3)^n (absolute bound 3 * 474.24^n, base
+    vs Sabatini class-2 base 476.224^n), U_5(F_3)^n (absolute bound 3 * 29691^n, base vs 29877.707^n), U_7(F_3)^n (absolute bound 3 * 2634515671^n, base
+    vs 2678032088.574^n), and U_8(F_3)^n (absolute bound 3 * 3742593812185^n, base vs 3826033387889.865^n); and (4) two palindromic
+    BCH specializations on U_4(F_5)^n (absolute bound 3 * 8780.66^n, base vs Sabatini 8839.187^n and evaluated superadditive Chernoff
+    8782.185^n) and U_4(F_7)^n (absolute bound 3 * 61399^n, base vs Sabatini 61896.110^n and evaluated superadditive Chernoff 61409.57^n).
+    All comparisons are of bases of specific evaluated gradings, not an infimum over all gradings. The separate Cartesian-power argument removes the fixed prefactor in prose. General arbitrary-class and all-primes p >= 5 theorems are project-level results in GradedSliceRank/
     outside comparator.json.'
   authors:
   - Alexander Stephen Donahue
@@ -48,7 +48,7 @@ sources:
   note: Formalized directly by the four selected cap-set declarations (ellenberg_gijswijt_F3_sharp, ellenberg_gijswijt_F5_sharp,
     ellenberg_gijswijt_F7_sharp, ellenberg_gijswijt_universal_saving). The explicit rational upper estimates,
     the hereditary torus-reducible decay deduction, and the six selected higher-class unitriangular group
-    bounds are original contributions of this development.
+    bounds are estimates and deductions established in this development; novelty beyond the documented comparisons has not been established.
 - title: Progression-free sets in class 2 and arbitrary finite groups
   authors:
   - Luca Sabatini
